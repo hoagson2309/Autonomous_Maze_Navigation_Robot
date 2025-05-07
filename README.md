@@ -8,7 +8,7 @@ This repository contains code and documentation for the Project Autonomous Syste
 
 This project is a joint collaboration of:
 
-* Alice Bloom (class ETI1V.IA)
-* Cris Dahlia (class ETI1V.IC)
-* Eve Flower (class ETI1V.IE)
-* George Hyacinth (class ETIV.IA)
+* Hoang Nguyen (class ETI1V.IA)
+*  (class ETI1V.I)
+*  (class ETI1V.I)
+*  (class ETIV.I)
