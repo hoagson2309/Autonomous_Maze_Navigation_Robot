@@ -11,4 +11,4 @@ This project is a joint collaboration of:
 * Hoang Nguyen   (class ETI1V.IA)
 * Edvinas Norkus (class ETI1V.IA)
 * Son Cao        (class ETI1V.IA)
-*  (class ETIV.I)
+* Mazen Almodares (class ETI1V.IC)
