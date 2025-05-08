@@ -8,7 +8,7 @@ This repository contains code and documentation for the Project Autonomous Syste
 
 This project is a joint collaboration of:
 
-* Hoang Nguyen (class ETI1V.IA)
+* Hoang Nguyen   (class ETI1V.IA)
 * Edvinas Norkus (class ETI1V.IA)
-*  (class ETI1V.I)
+* Son Cao        (class ETI1V.IA)
 *  (class ETIV.I)
