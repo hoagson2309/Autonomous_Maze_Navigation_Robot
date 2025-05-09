@@ -4,8 +4,6 @@ This repository contains code and documentation for the Project Autonomous Syste
 
 ## Team members:
 
-> TODO: Change to your team members' names.
-
 This project is a joint collaboration of:
 
 * Hoang Nguyen   (class ETI1V.IA)
