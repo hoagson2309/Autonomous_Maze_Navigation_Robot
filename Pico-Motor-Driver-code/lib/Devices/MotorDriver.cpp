@@ -16,8 +16,8 @@
 #include "MotorDriver.h"
 #include "Debug.h"
 
-int MotorPin[4][2]={ {0,1}, {2,3}, {4,5}, {6,7} };
-int MotorDir[2][2]={ {0,1}, {1,0} } ;//forward, backward
+int MotorPin[4][3]={ {0,1,2},{3,4,5},{6,7,8},{9,10,11} } ;//MA,MB,MC,MD
+int MotorDir[2][2]={ {0,1},{1,0} } ;//forward, backward
 
 /**
  * Motor rotation.
@@ -31,11 +31,27 @@ void Motor_Init(void)
     PCA9685_SetPWMFreq(100);
 }
 
+/**
+ * Motor rotation.
+ *
+ * @param motor: Motor A B C D.
+ * @param dir: forward and backward.
+ * @param speed: Rotation speed.  //(0~100)
+ *
+ * Example:
+ * @code
+ * Motor_Run(MOTORA, FORWARD, 50);
+ * Motor_Run(MOTORB, BACKWARD, 100);
+ */
+void Motor_Run(UBYTE motor, DIR dir, UWORD speed)
+{
+    PCA9685_SetPwmDutyCycle(MotorPin[motor][0], speed);
+    PCA9685_SetLevel(MotorPin[motor][1], MotorDir[dir][0]);
+    PCA9685_SetLevel(MotorPin[motor][2], MotorDir[dir][1]);
+}
+
 void Car_Run(CAR_DIR dir, UWORD speed)
 {
-    if(speed > 100)
-        speed = 100;
-
     switch(dir)
     {
         case forward:
@@ -68,7 +84,7 @@ void Car_Run(CAR_DIR dir, UWORD speed)
             Motor_Run(MOTORC, BACKWARD, speed);
             Motor_Run(MOTORD, FORWARD, speed);
             break;
-        case stop:
+        case brake:
             Motor_Stop(MOTORA);
             Motor_Stop(MOTORB);
             Motor_Stop(MOTORC);
@@ -78,27 +94,9 @@ void Car_Run(CAR_DIR dir, UWORD speed)
 }
 
 /**
- * Motor rotation.
- *
- * @param motor: Motor A B C D.
- * @param dir: forward and backward.
- * @param speed: Rotation speed.  //(0~100)
- *
- * Example:
- * @code
- * Motor_Run(MOTORA, FORWARD, 50);
- * Motor_Run(MOTORB, BACKWARD, 100);
- */
-void Motor_Run(UBYTE motor, DIR dir, UWORD speed)
-{
-    PCA9685_SetPWM(MotorPin[motor][0], 0, MotorDir[dir][0]);
-    PCA9685_SetPWM(MotorPin[motor][1], 0, MotorDir[dir][1]);
-}
-
-/**
  * Motor stop rotation.
  *
- * @param motor: Motor A B C D.
+ * @param motor: Motor A and Motor B.
  *
  * Example:
  * @code
@@ -106,11 +104,18 @@ void Motor_Run(UBYTE motor, DIR dir, UWORD speed)
  */
 void Motor_Stop(UBYTE motor)
 {
-    PCA9685_SetPWM(MotorPin[motor][0], 0, 1);
-    PCA9685_SetPWM(MotorPin[motor][1], 0, 1);
+    PCA9685_SetPwmDutyCycle(MotorPin[motor][0], 0);
 }
 
-
+/**
+ * Motor stop rotation.
+ *
+ * @param motor: Motor A and Motor B.
+ *
+ * Example:
+ * @code
+ * Motor_Stop(MOTORA);
+ */
 void Motor_test(void)
 {
     //1.System Initialization
@@ -119,24 +124,27 @@ void Motor_test(void)
     }
     DEV_Delay_ms(3000);
     printf("MOTOR TEST");
+    // int x = 0;
+    // while(1){
+        // x++;
+        // printf("MOTOR TEST\r\n");
+        // DEV_Delay_ms(1000);
+        
+         // 2.Motor Initialization
+        // Motor_Init();
+        // printf("Motor_Init\r\n");
+        
+        // printf("Motor_Run time = %d\r\n", x );
+        // Motor_Run(MOTORA, FORWARD, 100);
+        
+    // }
+    
+    //2.Motor Initialization
     Motor_Init();
     printf("Motor_Init\r\n");
     
     printf("Motor_Run\r\n");
-    Car_Run(forward, 100);
-    DEV_Delay_ms(3000);
-
-    Car_Run(turnleft, 100);
-    DEV_Delay_ms(2000);
-
-    Car_Run(backward, 100);
-    DEV_Delay_ms(3000);
-
-    Car_Run(turn180, 100);
-    DEV_Delay_ms(2000);
-
     Car_Run(turnright, 100);
-    DEV_Delay_ms(2000);
-
-    Car_Run(stop, 100);
+    DEV_Delay_ms(10000);
+    Car_Run(turn180, 100);
 }

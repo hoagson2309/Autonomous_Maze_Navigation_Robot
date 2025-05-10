@@ -49,7 +49,7 @@ typedef enum {
     turnleft,
     turnright,
     turn180,
-    stop,
+    brake,
 } CAR_DIR;
 
 void Motor_Init(void);

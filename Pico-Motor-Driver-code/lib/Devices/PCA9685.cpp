@@ -57,7 +57,7 @@ static UBYTE PCA9685_ReadByte(UBYTE reg)
  * Example:
  * PCA9685_SetPWM(0, 0, 4095);
  */
-void PCA9685_SetPWM(UBYTE channel, UWORD on, UWORD off)
+static void PCA9685_SetPWM(UBYTE channel, UWORD on, UWORD off)
 {
     PCA9685_WriteByte(LED0_ON_L + 4*channel, on & 0xFF);
     PCA9685_WriteByte(LED0_ON_H + 4*channel, on >> 8);
@@ -118,33 +118,33 @@ void PCA9685_SetPWMFreq(UWORD freq)
     PCA9685_WriteByte(MODE1, oldmode | 0x80);  //  This sets the MODE1 register to turn on auto increment.
 }
 
-// /**
-//  * Set channel output the PWM duty cycle.
-//  * 
-//  * @param channel: 16 output channels.  //(0 ~ 15)
-//  * @param pulse: duty cycle.  //(0 ~ 100  == 0% ~ 100%)
-//  *
-//  * Example:
-//  * PCA9685_SetPwmDutyCycle(1, 100);
-//  */
-// void PCA9685_SetPwmDutyCycle(UBYTE channel, UWORD pulse)
-// {
-//     PCA9685_SetPWM(channel, 0, pulse * (4096 / 100) - 1);
-// }
+/**
+ * Set channel output the PWM duty cycle.
+ * 
+ * @param channel: 16 output channels.  //(0 ~ 15)
+ * @param pulse: duty cycle.  //(0 ~ 100  == 0% ~ 100%)
+ *
+ * Example:
+ * PCA9685_SetPwmDutyCycle(1, 100);
+ */
+void PCA9685_SetPwmDutyCycle(UBYTE channel, UWORD pulse)
+{
+    PCA9685_SetPWM(channel, 0, pulse * (4096 / 100) - 1);
+}
 
-// /**
-//  * Set channel output level.
-//  * 
-//  * @param channel: 16 output channels.  //(0 ~ 15)
-//  * @param value: output level, 0 low level, 1 high level.  //0 or 1
-//  *
-//  * Example:
-//  * PCA9685_SetLevel(3, 1);
-//  */
-// void PCA9685_SetLevel(UBYTE channel, UWORD value)
-// {
-//     if (value == 1)
-//         PCA9685_SetPWM(channel, 0, 4095);
-//     else
-//         PCA9685_SetPWM(channel, 0, 0);
-// }
+/**
+ * Set channel output level.
+ * 
+ * @param channel: 16 output channels.  //(0 ~ 15)
+ * @param value: output level, 0 low level, 1 high level.  //0 or 1
+ *
+ * Example:
+ * PCA9685_SetLevel(3, 1);
+ */
+void PCA9685_SetLevel(UBYTE channel, UWORD value)
+{
+    if (value == 1)
+        PCA9685_SetPWM(channel, 0, 4095);
+    else
+        PCA9685_SetPWM(channel, 0, 0);
+}
