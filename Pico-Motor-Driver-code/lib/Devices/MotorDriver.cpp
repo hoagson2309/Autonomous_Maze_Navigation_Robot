@@ -102,4 +102,8 @@ void Motor_test(void)
     Car_Run(turn180, 100);
     DEV_Delay_ms(669);
     Car_Run(brake, 100);
+
+    Car_Run(turn180, 100);
+    DEV_Delay_ms(334);
+    Car_Run(brake, 100);
 }
