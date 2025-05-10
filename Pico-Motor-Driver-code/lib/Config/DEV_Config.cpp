@@ -143,8 +143,7 @@ Info:
 ******************************************************************************/
 UBYTE DEV_Module_Init(void)
 {
-    stdio_init_all();   
-    // stdio_init_all();   
+    stdio_init_all();    
     DEV_Delay_ms(500);
     
     
@@ -152,24 +151,6 @@ UBYTE DEV_Module_Init(void)
     printf("LCD Init...\r\n");
     printf("LCD Init...\r\n");
     
-    // SPI Config
-    // spi_init(SPI_PORT, 10000 * 1000);
-    // gpio_set_function(LCD_CLK_PIN, GPIO_FUNC_SPI);
-    // gpio_set_function(LCD_MOSI_PIN, GPIO_FUNC_SPI);
-    
-    // GPIO Config
-    // DEV_GPIO_Init();
-    
-    
-    // PWM Config
-    // gpio_set_function(LCD_BL_PIN, GPIO_FUNC_PWM);
-    // slice_num = pwm_gpio_to_slice_num(LCD_BL_PIN);
-    // pwm_set_wrap(slice_num, 100);
-    // pwm_set_chan_level(slice_num, PWM_CHAN_B, 1);
-    // pwm_set_clkdiv(slice_num,50);
-    // pwm_set_enabled(slice_num, true);
-    
-    //I2C Config
     i2c_init(I2C_PORT,300*1000);
     gpio_set_function(LCD_SDA_PIN,GPIO_FUNC_I2C);
     gpio_set_function(LCD_SCL_PIN,GPIO_FUNC_I2C);
@@ -186,9 +167,6 @@ void DEV_SET_PWM(uint8_t Value){
     }else {
         pwm_set_chan_level(slice_num, PWM_CHAN_B, Value);
     }
-        
-    
-    
 }
 
 /******************************************************************************
