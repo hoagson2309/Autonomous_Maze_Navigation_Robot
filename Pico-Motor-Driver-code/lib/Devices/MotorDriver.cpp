@@ -66,7 +66,7 @@ void Car_Run(CAR_DIR dir, UWORD speed)
             Motor_Run(MOTORC, FORWARD, speed/2);
             Motor_Run(MOTORD, FORWARD, speed);
             break;
-        case turn180:
+        case tankturn:
             Motor_Run(MOTORA, BACKWARD, speed);
             Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, BACKWARD, speed);
@@ -88,22 +88,4 @@ void Motor_Stop(UBYTE motor)
     PCA9685_SetLevel(MotorPin[motor][2], 1);
 }
 
-void Motor_test(void)
-{
-    if(DEV_Module_Init()!=0){
-        return;
-    }
-    DEV_Delay_ms(3000);
-    printf("MOTOR TEST");
-    Motor_Init();
-    printf("Motor_Init\r\n");
-    
-    printf("Motor_Run\r\n");
-    Car_Run(turn180, 100);
-    DEV_Delay_ms(669);
-    Car_Run(brake, 100);
 
-    Car_Run(turn180, 100);
-    DEV_Delay_ms(334);
-    Car_Run(brake, 100);
-}

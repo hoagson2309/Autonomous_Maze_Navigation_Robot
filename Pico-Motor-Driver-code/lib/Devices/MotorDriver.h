@@ -38,6 +38,9 @@
 #define MOTORC       2
 #define MOTORD       3
 
+#define turn_90deg 375
+#define turn_180deg 750
+
 typedef enum {
     FORWARD  = 0,
     BACKWARD  ,
@@ -48,13 +51,13 @@ typedef enum {
     backward,
     turnleft,
     turnright,
-    turn180,
+    tankturn,
     brake,
 } CAR_DIR;
 
 void Motor_Init(void);
 void Motor_Run(UBYTE motor, DIR dir, UWORD speed);
+void Car_Run(CAR_DIR dir, UWORD speed);
 void Motor_Stop(UBYTE motor);
-void Motor_test(void);
 
 #endif
