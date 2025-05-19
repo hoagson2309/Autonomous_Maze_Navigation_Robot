@@ -79,6 +79,9 @@ servo_enable(const uint gpio_pin)
     return 0;
 }
 
+#define SERVO_MIN_PULSE_US  500  // Adjust this for 0° position
+#define SERVO_MAX_PULSE_US  2500  // Adjust this for 180° position
+
 /**
  * Sets the position of the servo using the the duty cycle of the PWM signal.
  *
@@ -89,18 +92,16 @@ int servo_set_position(const uint gpio_pin, const uint16_t degree)
     // values has to be between 0 and 180
     // SERVO_TOP_MAX = 100% full duty cycle
 
-    // TODO check if integer division is of any practical relevance
-    const uint16_t oneMs = SERVO_TOP_MAX / 20;
-    const uint16_t duty_u16 = oneMs + (oneMs * degree) / 180;
+    // Convert µs to PWM duty cycle
+    const uint32_t pulse_us = SERVO_MIN_PULSE_US + ((SERVO_MAX_PULSE_US - SERVO_MIN_PULSE_US) * degree) / 180;
+    const uint32_t duty_u16 = (pulse_us * SERVO_TOP_MAX) / 20000; // 20ms period = 20000µs
 
     const uint8_t slice = pwm_gpio_to_slice_num(gpio_pin);
     const uint8_t channel = pwm_gpio_to_channel(gpio_pin);
-
     const uint32_t top = pwm_hw->slice[slice].top;
     const uint32_t cc = duty_u16 * (top + 1) / SERVO_TOP_MAX;
 
     pwm_set_chan_level(slice, channel, cc);
     pwm_set_enabled(slice, true);
-
     return true;
 }
