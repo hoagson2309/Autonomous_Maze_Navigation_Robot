@@ -5,9 +5,10 @@
 #include "HC-SR04.h"
 #include "DEV_Config.h"
 
+#include "servo.h"
+
 int main(void)
 {    
-    const auto avoid_zone = 20.0f;
     stdio_init_all();
     DEV_Delay_ms(500);
 
@@ -22,12 +23,18 @@ int main(void)
     setupSensor();
     std::cout << "Sensor_Init\n";
 
+    const auto avoid_zone = 10.0f;
     const auto speed = 100;
     auto distance = 0.0f;
-  
-    
-    Car_Run(forward, speed);
+    // const auto servo_pin = 16;
 
+    // std::cout << "Starting servo...\n";
+    // servo_enable(16);
+    // DEV_Delay_ms(1000);
+    // servo_set_position(16, 180);
+    // DEV_Delay_ms(1000);
+    // servo_set_position(16,0);
+    
     while(1)
     {
         distance = readSensor();

@@ -52,5 +52,4 @@ void PCA9685_Init(char addr);
 void PCA9685_SetPWMFreq(UWORD freq);
 void PCA9685_SetPwmDutyCycle(UBYTE channel, UWORD pulse);
 void PCA9685_SetLevel(UBYTE channel, UWORD value);
-
 #endif

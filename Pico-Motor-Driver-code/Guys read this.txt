@@ -1,0 +1,3 @@
+We gonna write the code in Devices folder, each creating your own directory inside Devics, just like how Hoang created the other 3 directories
+After that, also write/de-comment include line in 2 CMakeLists that Hoang has writen as an example
+Try to read the code and main to understand how the car work, and ask Hoang or Edvinas if you have any question!

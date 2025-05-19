@@ -22,7 +22,7 @@ int MotorDir[2][2]={ {0,1},{1,0} } ;//forward, backward
 void Motor_Init(void)
 {
     PCA9685_Init(0x40);
-    PCA9685_SetPWMFreq(100);
+    PCA9685_SetPWMFreq(50);
 }
 
 void Motor_Run(UBYTE motor, DIR dir, UWORD speed)
