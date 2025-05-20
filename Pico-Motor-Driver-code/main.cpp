@@ -11,13 +11,14 @@ int main(void)
 {    
     stdio_init_all();
     DEV_Delay_ms(500);
-
+    
     if(DEV_Module_Init()!=0){
         return 1;
     }
 
-        setupSensor();
+    auto forward_sensor = UltraSonicSensor(0, 1);
     std::cout << "Sensor_Init\n";
+    
 
     const auto avoid_zone = 10.0f;
     const auto speed = 100;
@@ -25,31 +26,30 @@ int main(void)
     const auto servo_pin = 2;
 
     std::cout << "Starting servo...\n";
-    servo_enable(servo_pin);
+    auto servo = Servo();
     while(1)
     {
         DEV_Delay_ms(1000);
-        servo_set_position(servo_pin, 0);
+        servo.servo_set_position( 0);
         DEV_Delay_ms(1000);
-        servo_set_position(servo_pin, 180);
+        servo.servo_set_position( 180);
     }
     DEV_Delay_ms(1000);
-
-    Motor_Init();
-    std::cout << "Initializing AutoMaze 3000...\n";
+    auto motor = MotorDriver();   
+    std::cout << "Motor_Init\n";
     
     while(1)
     {
-        distance = readSensor();
+        distance = forward_sensor.readSensor();
         std::cout << "Distance: " << distance << " cm\n";
         if (distance < avoid_zone) {
             std::cout << "Obstacle detected! Stopping...\n";
-            Car_Run(brake, 0);
+            motor.Car_Run(brake, 0);
             DEV_Delay_ms(500);
-            Car_Run(tankturn, speed);
+            motor.Car_Run(tankturn, speed);
             DEV_Delay_ms(turn_90deg);
         } else {
-            Car_Run(forward, speed);
+            motor.Car_Run(forward, speed);
         }
         DEV_Delay_ms(10);
     }

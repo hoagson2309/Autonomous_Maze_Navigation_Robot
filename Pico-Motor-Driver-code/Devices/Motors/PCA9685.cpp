@@ -29,7 +29,7 @@ char ADDR;
  * PCA9685_WriteByte(0x00, 0xff);
  */
 static void PCA9685_WriteByte(UBYTE reg, UBYTE value)
-{
+{   
     DEV_I2C_WriteByte(ADDR, reg, value);
 }
 

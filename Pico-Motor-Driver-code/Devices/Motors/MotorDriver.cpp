@@ -16,23 +16,29 @@
 #include "MotorDriver.h"
 #include "Debug.h"
 
-int MotorPin[4][3]={ {0,1,2},{3,4,5},{6,7,8},{9,10,11} } ;//MA,MB,MC,MD
-int MotorDir[2][2]={ {0,1},{1,0} } ;//forward, backward
 
-void Motor_Init(void)
+MotorDriver::MotorDriver():
+    MotorPin{ {0,1,2},{3,4,5},{6,7,8},{9,10,11} },
+    MotorDir{ {0,1},{1,0},{1,1} }
+{
+    Motors_Init();
+}
+
+
+void MotorDriver::Motors_Init(void)
 {
     PCA9685_Init(0x40);
     PCA9685_SetPWMFreq(50);
 }
 
-void Motor_Run(UBYTE motor, DIR dir, UWORD speed)
+void MotorDriver::Motor_Run(UBYTE motor, DIR dir, UWORD speed)
 {
     PCA9685_SetPwmDutyCycle(MotorPin[motor][0], speed);
     PCA9685_SetLevel(MotorPin[motor][1], MotorDir[dir][0]);
     PCA9685_SetLevel(MotorPin[motor][2], MotorDir[dir][1]);
 }
 
-void Car_Run(CAR_DIR dir, UWORD speed)
+void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
 {
     if (speed > 100) {
         speed = 100;
@@ -73,19 +79,12 @@ void Car_Run(CAR_DIR dir, UWORD speed)
             Motor_Run(MOTORD, FORWARD, speed);
             break;
         case brake:
-            Motor_Stop(MOTORA);
-            Motor_Stop(MOTORB);
-            Motor_Stop(MOTORC);
-            Motor_Stop(MOTORD);
+            Motor_Run(MOTORA, BRAKE, speed);
+            Motor_Run(MOTORB, BRAKE, speed);
+            Motor_Run(MOTORC, BRAKE, speed);
+            Motor_Run(MOTORD, BRAKE, speed);
             break;
     }
-}
-
-void Motor_Stop(UBYTE motor)
-{
-    PCA9685_SetPwmDutyCycle(MotorPin[motor][0], 100);
-    PCA9685_SetLevel(MotorPin[motor][1], 1);
-    PCA9685_SetLevel(MotorPin[motor][2], 1);
 }
 
 

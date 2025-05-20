@@ -33,19 +33,24 @@
 // Maximum "top" is set at 65534 to be able to achieve 100% duty with 65535.
 #define SERVO_TOP_MAX 65534
 
-int
-servo_disable(const uint gpio_pin)
+Servo::Servo()
 {
-    const uint8_t slice = pwm_gpio_to_slice_num(gpio_pin);
+    servo_enable();
+}
+
+int
+Servo::servo_disable()
+{
+    const uint8_t slice = pwm_gpio_to_slice_num(servo_pin_);
     pwm_set_enabled(slice, false);
     return 0;
 }
 
 int
-servo_enable(const uint gpio_pin)
+Servo::servo_enable()
 {
-    gpio_set_function(gpio_pin, GPIO_FUNC_PWM);
-    const uint8_t slice = pwm_gpio_to_slice_num(gpio_pin);
+    gpio_set_function(servo_pin_, GPIO_FUNC_PWM);
+    const uint8_t slice = pwm_gpio_to_slice_num(servo_pin_);
 
     // target frequency is 50 hz to reflect 20ms PWM signal
     const uint freq = 50;
@@ -87,7 +92,7 @@ servo_enable(const uint gpio_pin)
  *
  * @param degree: value between 0 and 180
  * **/
-int servo_set_position(const uint gpio_pin, const uint16_t degree)
+int Servo::servo_set_position(const uint16_t degree)
 {
     // values has to be between 0 and 180
     // SERVO_TOP_MAX = 100% full duty cycle
@@ -96,8 +101,8 @@ int servo_set_position(const uint gpio_pin, const uint16_t degree)
     const uint32_t pulse_us = SERVO_MIN_PULSE_US + ((SERVO_MAX_PULSE_US - SERVO_MIN_PULSE_US) * degree) / 180;
     const uint32_t duty_u16 = (pulse_us * SERVO_TOP_MAX) / 20000; // 20ms period = 20000µs
 
-    const uint8_t slice = pwm_gpio_to_slice_num(gpio_pin);
-    const uint8_t channel = pwm_gpio_to_channel(gpio_pin);
+    const uint8_t slice = pwm_gpio_to_slice_num(servo_pin_);
+    const uint8_t channel = pwm_gpio_to_channel(servo_pin_);
     const uint32_t top = pwm_hw->slice[slice].top;
     const uint32_t cc = duty_u16 * (top + 1) / SERVO_TOP_MAX;
 

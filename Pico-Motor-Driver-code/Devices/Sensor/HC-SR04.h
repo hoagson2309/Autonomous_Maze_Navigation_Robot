@@ -1,9 +1,15 @@
 #include "DEV_Config.h"
 #include "pico/time.h"
 
-void setupSensor();
+class UltraSonicSensor {
+    uint TRIG_PIN{30}; 
+    uint ECHO_PIN{30};
+    public:
 
-#define TRIG_PIN 0
-#define ECHO_PIN 1
-
-float readSensor();
+    UltraSonicSensor(uint trigPin, uint echoPin);
+    // Constructor to initialize the sensor pins
+    void setupSensor(); 
+    // Function to set up the GPIO pins for the sensor
+    float readSensor(); 
+    // Function to read the distance from the sensor
+};
