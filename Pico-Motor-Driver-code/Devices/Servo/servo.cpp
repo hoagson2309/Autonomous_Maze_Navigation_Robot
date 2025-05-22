@@ -32,8 +32,10 @@
 // Set the frequency, making "top" as large as possible for maximum resolution.
 // Maximum "top" is set at 65534 to be able to achieve 100% duty with 65535.
 #define SERVO_TOP_MAX 65534
+#define SERVO_MIN_PULSE_US  500  // Adjust this for 0° position
+#define SERVO_MAX_PULSE_US  2500  // Adjust this for 180° position
 
-Servo::Servo()
+Servo::Servo(uint gpio_pin) : servo_pin_{gpio_pin}
 {
     servo_enable();
 }
@@ -84,9 +86,6 @@ Servo::servo_enable()
     return 0;
 }
 
-#define SERVO_MIN_PULSE_US  500  // Adjust this for 0° position
-#define SERVO_MAX_PULSE_US  2500  // Adjust this for 180° position
-
 /**
  * Sets the position of the servo using the the duty cycle of the PWM signal.
  *
@@ -96,7 +95,6 @@ int Servo::servo_set_position(const uint16_t degree)
 {
     // values has to be between 0 and 180
     // SERVO_TOP_MAX = 100% full duty cycle
-
     // Convert µs to PWM duty cycle
     const uint32_t pulse_us = SERVO_MIN_PULSE_US + ((SERVO_MAX_PULSE_US - SERVO_MIN_PULSE_US) * degree) / 180;
     const uint32_t duty_u16 = (pulse_us * SERVO_TOP_MAX) / 20000; // 20ms period = 20000µs

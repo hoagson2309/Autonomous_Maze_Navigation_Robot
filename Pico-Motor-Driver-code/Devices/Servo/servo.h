@@ -27,10 +27,10 @@
 class Servo
 {
 private:
-   int servo_pin_{2};
+   uint servo_pin_;
 
 public:
-    Servo();
+    Servo(uint gpio_pin);
 
     /**
      * Enable Servo control.
