@@ -35,7 +35,7 @@
 #define SERVO_MIN_PULSE_US  500  // Adjust this for 0° position
 #define SERVO_MAX_PULSE_US  2500  // Adjust this for 180° position
 
-Servo::Servo(uint gpio_pin) : servo_pin_{gpio_pin}
+Servo::Servo(int gpio_pin) : servo_pin_{gpio_pin}
 {
     servo_enable();
 }

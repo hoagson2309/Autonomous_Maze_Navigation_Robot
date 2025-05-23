@@ -10,28 +10,30 @@
 int main(void)
 {    
     stdio_init_all();
-    DEV_Delay_ms(500);
+    DEV_Delay_ms(1000);
     
     if(DEV_Module_Init()!=0){
         return 1;
     }
-    
+
     const auto avoid_zone = 10.0f;
     const auto speed = 100;
     auto forward_sensor = UltraSonicSensor(0, 1);
     std::cout << "Sensor_Init\n";
     auto distance = 0.0f;
 
-    const auto servo_pin = 2;
+    const auto servo_pin = 16;
     auto servo = Servo(servo_pin);
     std::cout << "Starting servo...\n";
-
+    DEV_Delay_ms(1000);
     servo.servo_set_position(0);
     for (uint16_t i = 0; i <= 180; i++)
     {
         servo.servo_set_position(i);
+        DEV_Delay_ms(25);
     }
     DEV_Delay_ms(1000);
+    servo.servo_set_position(90);
 
     auto motor_driver = MotorDriver();   
     std::cout << "Motor_Init\n";

@@ -84,6 +84,18 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
             Motor_Run(MOTORC, BRAKE, speed);
             Motor_Run(MOTORD, BRAKE, speed);
             break;
+        case lateralright:
+            Motor_Run(MOTORA, FORWARD, speed);
+            Motor_Run(MOTORB, BACKWARD, speed);
+            Motor_Run(MOTORC, BACKWARD, speed);
+            Motor_Run(MOTORD, FORWARD, speed);
+            break;
+        case lateralleft:
+            Motor_Run(MOTORA, BACKWARD, speed);
+            Motor_Run(MOTORB, FORWARD, speed);
+            Motor_Run(MOTORC, FORWARD, speed);
+            Motor_Run(MOTORD, BACKWARD, speed);
+            break;
     }
 }
 

@@ -56,6 +56,8 @@ typedef enum
     turnright,
     tankturn,
     brake,
+    lateralright,
+    lateralleft,
 } CAR_DIR;
 
 class MotorDriver
