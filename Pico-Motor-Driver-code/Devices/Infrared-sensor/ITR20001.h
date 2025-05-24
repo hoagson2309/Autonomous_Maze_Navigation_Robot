@@ -2,11 +2,11 @@
 
 class IRSensor
 {
-    uint Sensor_PIN{..};
+    uint SENSOR_PIN;
 
 public:
     IRSensor(uint pin);    // constructor (sets up the sensor)
     void setupSensor();    // configures the pin
-    bool isPathDetected(); // returns true if white (HIGH)
+    bool isLineDetected(); // returns true if white (HIGH)
     bool isGoalDetected(); // returns true if gold (LOW)
 };

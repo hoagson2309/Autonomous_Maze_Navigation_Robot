@@ -12,7 +12,7 @@ include_directories(./lib/Config)
 include_directories(./Devices/Motors)
 include_directories(./Devices/Sensor)
 include_directories(./Devices/Servo)
-# include_directories(./Devices/Infrared_Sensor) MAZEN
+include_directories(./Devices/Infrared-sensor)
 # include_directories(./Devices/Maze_Solver_3000) EDVINAS n SON ?
 
 # Generate executable file
@@ -26,5 +26,3 @@ pico_enable_stdio_uart(main 0)
 pico_add_extra_outputs(main)
 
 target_link_libraries(main Config Devices pico_stdlib hardware_i2c hardware_spi hardware_pwm hardware_adc)
-
-
