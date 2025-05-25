@@ -1,0 +1,39 @@
+#ifndef MAZEMAP_H
+#define MAZEMAP_H
+
+#include "MotorDriver.h"
+#include "HC-SR04.h"
+#include <stdio.h>
+
+#define MAZE_SIZE 5  // Change this as needed
+
+enum Direction { NORTH, EAST, SOUTH, WEST };
+
+struct Position {
+    int x;
+    int y;
+    Direction dir;
+};
+
+struct Cell {
+    bool wall[4];   // NORTH, EAST, SOUTH, WEST
+    bool visited;
+};
+
+class MazeMap {
+public:
+    MazeMap();
+
+    void initMaze();
+    void turnLeft();
+    void turnRight();
+    void moveForward();
+    void updateWalls();
+    void printMaze();
+
+private:
+    Cell maze[MAZE_SIZE][MAZE_SIZE]; //maze[2][1]; Cell at row 2, column 1
+    Position robotPos;
+};
+
+#endif
