@@ -89,3 +89,7 @@ void MazeMap::printMaze() {
         printf("\n");                     // new line after each row
     }
 }
+
+const Cell (&MazeMap::getMaze() const)[MAZE_SIZE][MAZE_SIZE] {
+    return maze;
+}

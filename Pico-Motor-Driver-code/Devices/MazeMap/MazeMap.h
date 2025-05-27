@@ -30,6 +30,7 @@ public:
     void moveForward();
     void updateWalls();
     void printMaze();
+    const Cell (&getMaze() const)[MAZE_SIZE][MAZE_SIZE];
 
 private:
     Cell maze[MAZE_SIZE][MAZE_SIZE]; //maze[2][1]; Cell at row 2, column 1
