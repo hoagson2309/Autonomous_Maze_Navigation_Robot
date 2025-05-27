@@ -15,43 +15,33 @@ int main(void)
         return 1;
     }
 
-    const auto avoid_zone = 10.0f;
+    const auto avoid_zone = 20.0f;
     const auto speed = 100;
-    auto distance = 0.0f;
 
-    auto forward_sensor = UltraSonicSensor(0, 1);
+    auto f_sensor = USSensor(0, 1);
+    auto l_sensor = USSensor(2, 3);
+    auto r_sensor = USSensor(4, 5);
+    auto car_sensors = Car_UltraSensors(l_sensor,r_sensor,f_sensor);
     std::cout << "Sensor_Init\n";
 
-    // const auto servo_pin = 16;
-    // auto servo = Servo(servo_pin);
-    // std::cout << "Starting servo...\n";
-
-    // servo.servo_set_position(0);
-    // for (uint16_t i = 0; i <= 180; i++)
+    // auto infrared = IRSensor(18);
+    // while (1)
     // {
-    //     servo.servo_set_position(i);
-    //     DEV_Delay_ms(25);
+    //     if (infrared.isPathDetected()) std::cout << "Exit line reached, escaped the maze!\n"; //white
+    //     else if (infrared.isGoalDetected()) std::cout << "Treasure found!\n"; // reflective gold
+    //     else std::cout << "Running ...\n"; // grey
+    //     DEV_Delay_ms(1000);
     // }
-    // DEV_Delay_ms(1000);
-    // servo.servo_set_position(90);
-
-    auto infrared = IRSensor(18);
-    while (1)
-    {
-        if (infrared.isPathDetected()) std::cout << "Exit line reached, escaped the maze!\n";
-        else if (infrared.isGoalDetected()) std::cout << "Treasure found!\n";
-        else std::cout << "Running ...\n";
-        DEV_Delay_ms(1000);
-    }
 
     auto motor_driver = MotorDriver();   
     std::cout << "Motor_Init\n";
     
     while(1)
     {
-        distance = forward_sensor.readSensor();
-        std::cout << "Distance: " << distance << " cm\n";
-        if (distance < avoid_zone) {
+        distances distance = car_sensors.read_all();
+
+        std::cout << "Distance: " << distance.front << " cm\n";
+        if (distance.front < avoid_zone) {
             std::cout << "Obstacle detected! Stopping...\n";
             motor_driver.Car_Run(brake, 0);
             DEV_Delay_ms(500);
@@ -59,6 +49,7 @@ int main(void)
             DEV_Delay_ms(turn_90deg);
         } else {
             motor_driver.Car_Run(forward, speed);
+            motor_driver.center_the_car(distance.left,distance.right);
         }
         DEV_Delay_ms(10);
     }
