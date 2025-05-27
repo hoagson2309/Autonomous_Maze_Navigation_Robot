@@ -69,6 +69,7 @@ class MotorDriver
     void Motors_Init(void);
     void Motor_Run(UBYTE motor, DIR dir, UWORD speed);
     void Car_Run(CAR_DIR dir, UWORD speed);
+    void center_the_car(float l, float r);
 };
 
 #endif

@@ -1,20 +1,20 @@
 #include "HC-SR04.h"
-#define UltraSonicSensor_speed_of_sound 0.0343f // cm/us
-/**
- * Constructor to initialize the HC-SR04 sensor pins.
- * TRIG_PIN: Trigger pin (output)
- * ECHO_PIN: Echo pin (input)
- */
-UltraSonicSensor::UltraSonicSensor(uint trigPin, uint echoPin) : TRIG_PIN(trigPin), ECHO_PIN(echoPin)
+#include "../Motors/MotorDriver.h"
+
+
+#define USSensor_speed_of_sound 0.0343f // cm/us
+
+USSensor::USSensor(uint trigPin, uint echoPin) : TRIG_PIN(trigPin), ECHO_PIN(echoPin)
 {
     setupSensor();
 }
+
 /**
  * Set up the GPIO pins for the HC-SR04 sensor.
  * TRIG_PIN: Trigger pin (output)
  * ECHO_PIN: Echo pin (input)
  */
-void UltraSonicSensor::setupSensor()
+void USSensor::setupSensor()
 {
     DEV_GPIO_Mode(TRIG_PIN, 1);
     DEV_GPIO_Mode(ECHO_PIN, 0);
@@ -25,7 +25,7 @@ void UltraSonicSensor::setupSensor()
  *
  * @return: distance in cm.
  */
-float UltraSonicSensor::readSensor()
+float USSensor::readSensor()
 {
     DEV_Digital_Write(TRIG_PIN, 0);
     DEV_Delay_ms(2);
@@ -42,6 +42,22 @@ float UltraSonicSensor::readSensor()
     absolute_time_t end = get_absolute_time();
 
     float duration = absolute_time_diff_us(start, end);
-    float distance = (duration * UltraSonicSensor_speed_of_sound) / 2.0f;
+    float distance = (duration * USSensor_speed_of_sound) / 2.0f;
     return distance;
 }
+
+
+Car_UltraSensors::Car_UltraSensors(USSensor left, USSensor right, USSensor front)
+:   left_{left}, right_{right}, front_{front}
+{}
+
+
+distances Car_UltraSensors::read_sensors()
+{
+    float left = left_.readSensor();
+    float right = right_.readSensor();
+    float front = front_.readSensor();
+    distances measurements = {left, right, front};
+    return measurements;
+}
+
