@@ -38,8 +38,8 @@ int main(void)
     
     while(1)
     {
-        distances distance = car_sensors.read_sensors();
-        
+        distances distance = car_sensors.read_all();
+
         std::cout << "Distance: " << distance.front << " cm\n";
         if (distance.front < avoid_zone) {
             std::cout << "Obstacle detected! Stopping...\n";

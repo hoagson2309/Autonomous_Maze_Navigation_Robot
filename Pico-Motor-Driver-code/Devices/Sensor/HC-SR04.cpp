@@ -52,7 +52,7 @@ Car_UltraSensors::Car_UltraSensors(USSensor left, USSensor right, USSensor front
 {}
 
 
-distances Car_UltraSensors::read_sensors()
+distances Car_UltraSensors::read_all()
 {
     float left = left_.readSensor();
     float right = right_.readSensor();

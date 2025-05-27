@@ -28,5 +28,5 @@ class Car_UltraSensors  {
 
     public:
     Car_UltraSensors(USSensor left, USSensor right, USSensor front);
-    distances read_sensors();
+    distances read_all();
 };
