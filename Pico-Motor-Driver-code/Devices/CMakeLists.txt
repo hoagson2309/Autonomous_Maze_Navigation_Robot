@@ -5,7 +5,8 @@ aux_source_directory(./Sensor DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./Motors DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./Servo DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./Infrared-sensor DIR_Pico_Servo_Driver_SRCS)
-# aux_source_directory(./Maze_Solver_3000 DIR_Pico_Servo_Driver_SRCS)
+aux_source_directory(./Maze_Solver DIR_Pico_Servo_Driver_SRCS)
+aux_source_directory(./MazeMap DIR_Pico_Servo_Driver_SRCS)
 
 include_directories(../lib/Config)
 

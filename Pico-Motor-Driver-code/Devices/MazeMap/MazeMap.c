@@ -1,8 +1,4 @@
 #include "MazeMap.h"
-#include "MotorDriver.h"
-#include "HC-SR04.h"
-#include <stdio.h>
-
 
 MazeMap::MazeMap() {
     robotPos = {0, 0, NORTH};
@@ -62,24 +58,24 @@ void MazeMap::moveForward() {
     maze[robotPos.y][robotPos.x].visited = true;   //mark new cell as visited
 }
 
-void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
-    float front = readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
+// void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
+//     float front = readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
     
-    turnLeft();                         
-    float left = readSensor();         //read the distance and store it in left
+//     turnLeft();                         
+//     float left = readSensor();         //read the distance and store it in left
     
-    turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
-    float right = readSensor();         //read the distance and store it in "right"
+//     turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
+//     float right = readSensor();         //read the distance and store it in "right"
     
-    turnLeft();                         //back to its original direction
+//     turnLeft();                         //back to its original direction
 
-    int x = robotPos.x, y = robotPos.y;
+//     int x = robotPos.x, y = robotPos.y;
 
-    // convert relative readings to absolute directions
-    if (front < 10) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
-    if (left < 10)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
-    if (right < 10) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
-}
+//     // convert relative readings to absolute directions
+//     if (front < 10) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
+//     if (left < 10)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
+//     if (right < 10) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
+// }
 
 void MazeMap::printMaze() {
     for (int y = MAZE_SIZE - 1; y >= 0; y--) {        //starts from top row goes downward to 0

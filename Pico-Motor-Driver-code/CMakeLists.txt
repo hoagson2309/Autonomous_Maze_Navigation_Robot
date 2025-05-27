@@ -13,7 +13,8 @@ include_directories(./Devices/Motors)
 include_directories(./Devices/Sensor)
 include_directories(./Devices/Servo)
 include_directories(./Devices/Infrared-sensor)
-# include_directories(./Devices/Maze_Solver_3000) EDVINAS n SON ?
+include_directories(./Devices/Maze_Solver)
+include_directories(./Devices/MazeMap)
 
 # Generate executable file
 add_executable(main main.cpp)

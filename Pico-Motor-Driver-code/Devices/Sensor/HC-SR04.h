@@ -6,7 +6,7 @@ struct distances
     float left;
     float right;
     float front;
-};
+}; // < 25cm = wall
 
 class USSensor {
     uint TRIG_PIN{30}; 
