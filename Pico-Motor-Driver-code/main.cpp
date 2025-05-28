@@ -15,8 +15,8 @@ int main(void)
         return 1;
     }
 
-    const auto avoid_zone = 15.0f;
-    const auto speed = 100;
+    const auto avoid_zone = 10.0f;
+    const auto speed = 75;
 
     auto f_sensor = USSensor(0, 1);
     auto l_sensor = USSensor(2, 3);
@@ -27,9 +27,9 @@ int main(void)
     auto infrared = IRSensor(18);
     // while (1)
     // {
-    //     if (infrared.isLineDetected()) std::cout << "Exit line reached, escaped the maze!\n"; //white
-    //     else if (infrared.isGoalDetected()) std::cout << "Treasure found!\n"; // reflective gold
-    //     else std::cout << "Running ...\n"; // grey
+    //     if(infrared.isGoalDetected()) std::cout << "GOAL\n";
+    //     else if(infrared.isStartLineDetected()) std::cout << "EXIT\n";
+    //     else if (infrared.isPathDetected()) std::cout << "RUNNING\n";
     //     DEV_Delay_ms(1000);
     // }
 
@@ -51,6 +51,11 @@ int main(void)
             motor_driver.Car_Run(forward, speed);
             motor_driver.center_the_car(distance.left,distance.right);
         }
+        
+        if(infrared.isGoalDetected()) std::cout << "GOAL\n";
+        else if(infrared.isStartLineDetected()) std::cout << "EXIT\n";
+        else if (infrared.isPathDetected()) std::cout << "RUNNING\n";
+        DEV_Delay_ms(1000);
         DEV_Delay_ms(10);
     }
 }
