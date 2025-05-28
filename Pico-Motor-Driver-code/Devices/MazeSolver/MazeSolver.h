@@ -1,3 +1,6 @@
+#ifndef __MAZESOLVER_H_
+#define __MAZESOLVER_H_
+
 #include <vector>
 #include "MazeMap.h"
 
@@ -28,3 +31,5 @@ private:
     int heuristic(const Position &a, const Position &b) const;
     std::vector<Position> reconstructPath(const std::unordered_map<int, Position> &cameFrom, Position start, Position goal) const;
 };
+
+#endif
