@@ -1,8 +1,8 @@
 #ifndef MAZEMAP_H
 #define MAZEMAP_H
 
-#include "MotorDriver.h"
-#include "HC-SR04.h"
+#include "../Motors/MotorDriver.h"
+#include "../Sensor/HC-SR04.h"
 #include <stdio.h>
 
 #define MAZE_SIZE 5  // Change this as needed
