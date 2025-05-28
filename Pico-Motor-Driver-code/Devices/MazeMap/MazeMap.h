@@ -28,7 +28,7 @@ public:
     void turnLeft();
     void turnRight();
     void moveForward();
-    // void updateWalls();
+    void updateWalls();
     void printMaze();
     const Cell (&getMaze() const)[MAZE_SIZE][MAZE_SIZE];
 
