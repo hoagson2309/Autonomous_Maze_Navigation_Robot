@@ -99,7 +99,7 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
     }
 }
 
-#define center_threshold 11
+#define center_threshold 7
 void MotorDriver::center_the_car(float l, float r)
 {
     if (l-center_threshold < 1 && r -center_threshold > 1)
