@@ -1,12 +1,14 @@
 #include "DEV_Config.h"
 
-class IRSensor
-{
+class IRSensor {
     uint SENSOR_PIN;
 
 public:
-    IRSensor(uint pin);    // constructor (sets up the sensor)
-    void setupSensor();    // configures the pin
-    bool isLineDetected(); // returns true if white (HIGH)
-    bool isGoalDetected(); // returns true if gold (LOW)
+    IRSensor(uint pin);        // Constructor
+    void setupSensor();        // Optional for analog
+    float readVoltage();       // Read analog voltage from sensor
+
+    bool isPathDetected();     // Detect grey line
+    bool isGoalDetected();     // Detect gold coin
+    bool isStartLineDetected(); // detect white/dark line at start
 };

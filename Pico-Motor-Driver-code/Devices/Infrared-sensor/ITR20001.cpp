@@ -1,36 +1,46 @@
 #include "ITR20001.h"
+#include "hardware/adc.h"
 
-/**
- * @brief Construct a new IRSensor object and initialize the sensor pin.
- * @param pin GPIO pin number connected to the IR sensor.
- */
-IRSensor::IRSensor(uint pin) : SENSOR_PIN(pin)
-{
+IRSensor::IRSensor(uint pin) : SENSOR_PIN(pin) {
     setupSensor();
 }
 
-/**
- * @brief Configure the GPIO pin for the IR sensor as input.
- */
-void IRSensor::setupSensor()
-{
-    DEV_GPIO_Mode(SENSOR_PIN, 0);
+void IRSensor::setupSensor() {
+    adc_init(); // Initialize ADC hardware
+
+    // Map GPIO pin to ADC channel
+    if (SENSOR_PIN == 26)
+        adc_gpio_init(26); // ADC0
+    else if (SENSOR_PIN == 27)
+        adc_gpio_init(27); // ADC1
+    else if (SENSOR_PIN == 28)
+        adc_gpio_init(28); // ADC2
 }
 
-/**
- * @brief Check if a white surface (path) is detected by the IR sensor.
- * @return true if a white surface is detected (HIGH signal), false otherwise.
- */
-bool IRSensor::isLineDetected()
-{
-    return DEV_Digital_Read(SENSOR_PIN) == 1;
+float IRSensor::readVoltage() {
+    if (SENSOR_PIN == 26)
+        adc_select_input(0); // ADC0
+    else if (SENSOR_PIN == 27)
+        adc_select_input(1); // ADC1
+    else if (SENSOR_PIN == 28)
+        adc_select_input(2); // ADC2
+
+    uint16_t raw = adc_read(); // 12-bit: 0-4095
+    return (raw / 4095.0f) * 3.3f;
 }
 
-/**
- * @brief Check if a gold surface (goal) is detected by the IR sensor.
- * @return true if a gold surface is detected (LOW signal), false otherwise.
- */
-bool IRSensor::isGoalDetected()
-{
-    return DEV_Digital_Read(SENSOR_PIN) == 0;
+// Thresholds need tuning based on testing
+bool IRSensor::isPathDetected() {
+    float v = readVoltage();
+    return v > 1.2f && v < 2.2f;
+}
+
+bool IRSensor::isGoalDetected() {
+    float v = readVoltage();
+      return v > 2.4f;
+}
+
+bool IRSensor::isStartLineDetected() {
+    float v = readVoltage();
+    return v < 1.0f;
 }
