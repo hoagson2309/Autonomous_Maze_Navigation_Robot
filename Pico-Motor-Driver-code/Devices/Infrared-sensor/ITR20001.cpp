@@ -32,15 +32,15 @@ float IRSensor::readVoltage() {
 // Thresholds need tuning based on testing
 bool IRSensor::isPathDetected() {
     float v = readVoltage();
-    return v > 1.2f && v < 2.2f;
+    return v >= 2.0f;
 }
 
 bool IRSensor::isGoalDetected() {
     float v = readVoltage();
-      return v > 2.4f;
+      return v <= 0.20f;
 }
 
 bool IRSensor::isStartLineDetected() {
     float v = readVoltage();
-    return v < 1.0f;
+    return 2.2f > v > 0.20f;
 }
