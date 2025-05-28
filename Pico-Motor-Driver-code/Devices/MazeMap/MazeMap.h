@@ -1,8 +1,8 @@
 #ifndef MAZEMAP_H
 #define MAZEMAP_H
 
-#include "MotorDriver.h"
-#include "HC-SR04.h"
+#include "../Motors/MotorDriver.h"
+#include "../Sensor/HC-SR04.h"
 #include <stdio.h>
 
 #define MAZE_SIZE 5  // Change this as needed
@@ -28,11 +28,13 @@ public:
     void turnLeft();
     void turnRight();
     void moveForward();
-    // void updateWalls();
+    void updateWalls();
     void printMaze();
     const Cell (&getMaze() const)[MAZE_SIZE][MAZE_SIZE];
 
 private:
+    USSensor* sensor;
+    MotorDriver* motor;
     Cell maze[MAZE_SIZE][MAZE_SIZE]; //maze[2][1]; Cell at row 2, column 1
     Position robotPos;
 };
