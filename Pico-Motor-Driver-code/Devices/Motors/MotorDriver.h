@@ -38,8 +38,8 @@
 #define MOTORC 2
 #define MOTORD 3
 
-#define turn_90deg 310
-#define turn_180deg 620
+#define turn_90deg 450
+#define turn_180deg 750
 
 typedef enum
 {   

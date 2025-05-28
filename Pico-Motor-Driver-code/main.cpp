@@ -15,8 +15,8 @@ int main(void)
         return 1;
     }
 
-    const auto avoid_zone = 10.0f;
-    const auto speed = 75;
+    const auto avoid_zone = 15.0f;
+    const auto speed = 50;
 
     auto f_sensor = USSensor(0, 1);
     auto l_sensor = USSensor(2, 3);
@@ -25,37 +25,30 @@ int main(void)
     std::cout << "Sensor_Init\n";
 
     auto infrared = IRSensor(18);
-    // while (1)
-    // {
-    //     if(infrared.isGoalDetected()) std::cout << "GOAL\n";
-    //     else if(infrared.isStartLineDetected()) std::cout << "EXIT\n";
-    //     else if (infrared.isPathDetected()) std::cout << "RUNNING\n";
-    //     DEV_Delay_ms(1000);
-    // }
 
     auto motor_driver = MotorDriver();   
     std::cout << "Motor_Init\n";
+    distances distance = car_sensors.read_all();
     
     while(1)
     {
-        distances distance = car_sensors.read_all();
-
+        distance = car_sensors.read_all();
+        motor_driver.center_the_car(distance.left,distance.right);
+        DEV_Delay_ms(10);
         std::cout << "Distance: " << distance.front << " cm\n";
         if (distance.front < avoid_zone) {
-            std::cout << "Obstacle detected! Stopping...\n";
             motor_driver.Car_Run(brake, 0);
             DEV_Delay_ms(500);
             motor_driver.Car_Run(tankturn, speed);
             DEV_Delay_ms(turn_90deg);
         } else {
             motor_driver.Car_Run(forward, speed);
-            motor_driver.center_the_car(distance.left,distance.right);
         }
         
-        if(infrared.isGoalDetected()) std::cout << "GOAL\n";
-        else if(infrared.isStartLineDetected()) std::cout << "EXIT\n";
-        else if (infrared.isPathDetected()) std::cout << "RUNNING\n";
-        DEV_Delay_ms(1000);
-        DEV_Delay_ms(10);
+        if (infrared.isGoalDetected())
+    {
+        motor_driver.Car_Run(brake,speed);
+        break;
+    }
     }
 }
