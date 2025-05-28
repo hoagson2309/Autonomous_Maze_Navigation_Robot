@@ -33,6 +33,7 @@ public:
     const Cell (&getMaze() const)[MAZE_SIZE][MAZE_SIZE];
 
 private:
+    MotorDriver* motor;
     Cell maze[MAZE_SIZE][MAZE_SIZE]; //maze[2][1]; Cell at row 2, column 1
     Position robotPos;
 };

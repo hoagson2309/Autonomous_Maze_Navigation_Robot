@@ -17,23 +17,23 @@ void MazeMap::initMaze() {                                //initialize the maze
 }
 
 void MazeMap::turnLeft() {
-    Car_Run(turnleft, 50);         //command robot to turn 90 degree left
+    motor->Car_Run(turnleft, 50);         //command robot to turn 90 degree left
     DEV_Delay_ms(turn_90deg);
-    Car_Run(brake, 0);
+    motor->Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 3) % 4); //left turn: +3 % 4 = -1 mod 4 = rotate counter-clockwise.
 }
 
 void MazeMap::turnRight() {
-    Car_Run(turnright, 50);         //command robot to turn 90 degree right
+    motor->Car_Run(turnright, 50);         //command robot to turn 90 degree right
     DEV_Delay_ms(turn_90deg);
-    Car_Run(brake, 0);
+    motor->Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
 
 void MazeMap::moveForward() {   
-    Car_Run(forward, 50);      //move forward a fixed amount
+    motor->Car_Run(forward, 50);      //move forward a fixed amount
     DEV_Delay_ms(500); 
-    Car_Run(brake, 0);
+    motor->Car_Run(brake, 0);
 
     // Save old position in case we hit a wall or boundary
     int prevX = robotPos.x;
@@ -58,24 +58,24 @@ void MazeMap::moveForward() {
     maze[robotPos.y][robotPos.x].visited = true;   //mark new cell as visited
 }
 
-// void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
-//     float front = readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
+void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
+    float front = readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
     
-//     turnLeft();                         
-//     float left = readSensor();         //read the distance and store it in left
+    turnLeft();                         
+    float left = readSensor();         //read the distance and store it in left
     
-//     turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
-//     float right = readSensor();         //read the distance and store it in "right"
+    turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
+    float right = readSensor();         //read the distance and store it in "right"
     
-//     turnLeft();                         //back to its original direction
+    turnLeft();                         //back to its original direction
 
-//     int x = robotPos.x, y = robotPos.y;
+    int x = robotPos.x, y = robotPos.y;
 
-//     // convert relative readings to absolute directions
-//     if (front < 10) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
-//     if (left < 10)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
-//     if (right < 10) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
-// }
+    // convert relative readings to absolute directions
+    if (front < 10) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
+    if (left < 10)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
+    if (right < 10) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
+}
 
 void MazeMap::printMaze() {
     for (int y = MAZE_SIZE - 1; y >= 0; y--) {        //starts from top row goes downward to 0
