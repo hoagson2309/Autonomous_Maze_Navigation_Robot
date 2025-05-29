@@ -29,26 +29,48 @@ int main(void)
     auto motor_driver = MotorDriver();   
     std::cout << "Motor_Init\n";
     distances distance = car_sensors.read_all();
+
+    absolute_time_t start_time, end_time;
+    bool started = false;
+    bool goal_reached = false;
     
     while(1)
     {
         distance = car_sensors.read_all();
-        motor_driver.center_the_car(distance.left,distance.right);
-        DEV_Delay_ms(10);
-        std::cout << "Distance: " << distance.front << " cm\n";
-        if (distance.front < avoid_zone) {
-            motor_driver.Car_Run(brake, 0);
-            DEV_Delay_ms(500);
-            motor_driver.Car_Run(tankturn, speed);
-            DEV_Delay_ms(turn_90deg);
-        } else {
-            motor_driver.Car_Run(forward, speed);
+
+        if (!started && infrared.isStartLineDetected()) {
+            started = true;
+            start_time = get_absolute_time();
+            std::cout << "Start line detected — timer started\n";
         }
-        
-        if (infrared.isGoalDetected())
-    {
-        motor_driver.Car_Run(brake,speed);
-        break;
-    }
+
+        if (started && !reached_goal) {
+            // normal driving logic
+            motor_driver.center_the_car(distance.left, distance.right);
+            DEV_Delay_ms(10);
+            std::cout << "Distance: " << distance.front << " cm\n";
+
+            if (distance.front < avoid_zone) {
+                motor_driver.Car_Run(brake, 0);
+                DEV_Delay_ms(500);
+                motor_driver.Car_Run(tankturn, speed);
+                DEV_Delay_ms(turn_90deg);
+            } else {
+                motor_driver.Car_Run(forward, speed);
+            }
+
+            if (infrared.isGoalDetected()) {
+                motor_driver.Car_Run(brake, speed);
+                end_time = get_absolute_time();
+                goal_reached = true;
+
+                // Calculate elapsed time
+                int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
+                std::cout << "Gold coin detected — timer stopped\n";
+                std::cout << "Time taken from start to treasure: " << time_ms << " ms\n";
+                break;
+            }
+        }
+        DEV_Delay_ms(100);
     }
 }
