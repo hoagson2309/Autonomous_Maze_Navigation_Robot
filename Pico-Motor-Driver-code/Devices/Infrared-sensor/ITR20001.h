@@ -1,10 +1,10 @@
 #include "DEV_Config.h"
 
 class IRSensor {
-    uint SENSOR_PIN;
+    uint SENSOR_PIN[3];
 
 public:
-    IRSensor(uint pin);        // Constructor
+    IRSensor(uint pins[3]);        // Constructor
     void setupSensor();        // Optional for analog
     float readVoltage();       // Read analog voltage from sensor
 
