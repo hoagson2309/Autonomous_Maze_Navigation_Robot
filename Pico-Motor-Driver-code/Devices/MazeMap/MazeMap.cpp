@@ -59,16 +59,16 @@ void MazeMap::moveForward() {
 }
 
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
-    float front = sensor->readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
+    // float front = sensor->readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
     
-    turnLeft();                         
-    float left = sensor->readSensor();         //read the distance and store it in left
+    // turnLeft();                         
+    // float left = sensor->readSensor();         //read the distance and store it in left
     
-    turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
-    float right = sensor->readSensor();         //read the distance and store it in "right"
+    // turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
+    // float right = sensor->readSensor();         //read the distance and store it in "right"
     
-    turnLeft();                         //back to its original direction
-
+    // turnLeft();                         //back to its original direction
+    // ^ Fix this, we're using 3 sensors now, and a 'distances' struct to store the mesurements (in HS-SR04 file)
     int x = robotPos.x, y = robotPos.y;
 
     // convert relative readings to absolute directions
