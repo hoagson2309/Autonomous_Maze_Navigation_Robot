@@ -5,7 +5,7 @@
 #include "../Sensor/HC-SR04.h"
 #include <stdio.h>
 
-#define MAZE_SIZE 5  // Change this as needed
+#define MAZE_SIZE 5  
 
 enum Direction { NORTH, EAST, SOUTH, WEST };
 
@@ -22,7 +22,7 @@ struct Cell {
 
 class MazeMap {
 public:
-    MazeMap();
+    MazeMap(USSensor* sensor, MotorDriver* motor);
 
     void initMaze();
     void turnLeft();

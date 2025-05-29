@@ -1,6 +1,6 @@
 #include "MazeMap.h"
 
-MazeMap::MazeMap() {
+MazeMap::MazeMap(USSensor* sensor, MotorDriver* motor) : sensor(sensor), motor(motor) {
     robotPos = {0, 0, NORTH};
     initMaze();
 }
