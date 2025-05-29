@@ -1,6 +1,6 @@
 #include "MazeMap.h"
 
-MazeMap::MazeMap(USSensor* sensor, MotorDriver* motor) : sensor(sensor), motor(motor) {
+MazeMap(Car_UltraSensors* sensors, MotorDriver* motor) : sensors(sensors), motor(motor) {
     robotPos = {0, 0, NORTH};
     initMaze();
 }
@@ -59,22 +59,14 @@ void MazeMap::moveForward() {
 }
 
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
-    // float front = sensor->readSensor();         //while facing forward, read the distance to the object directly in front of the robot and store it in "front"
-    
-    // turnLeft();                         
-    // float left = sensor->readSensor();         //read the distance and store it in left
-    
-    // turnRight(); turnRight();           //180 degree from the current heading, robot is now facing what was originally its right side
-    // float right = sensor->readSensor();         //read the distance and store it in "right"
-    
-    // turnLeft();                         //back to its original direction
-    // ^ Fix this, we're using 3 sensors now, and a 'distances' struct to store the mesurements (in HS-SR04 file)
+    distances d = sensors->read_all();           // reads all 3 sensors
+
     int x = robotPos.x, y = robotPos.y;
 
     // convert relative readings to absolute directions
-    if (front < 10) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
-    if (left < 10)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
-    if (right < 10) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
+    if (front < 25) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
+    if (left < 25)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
+    if (right < 25) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
 }
 
 void MazeMap::printMaze() {
