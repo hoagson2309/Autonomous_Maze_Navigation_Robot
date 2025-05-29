@@ -5,24 +5,33 @@
 #include "../Sensor/HC-SR04.h"
 #include <stdio.h>
 
-#define MAZE_SIZE 5  
+#define MAZE_SIZE 5
 
-enum Direction { NORTH, EAST, SOUTH, WEST };
+enum Direction
+{
+    NORTH,
+    EAST,
+    SOUTH,
+    WEST
+};
 
-struct Position {
+struct Position
+{
     int x;
     int y;
     Direction dir;
 };
 
-struct Cell {
-    bool wall[4];   // NORTH, EAST, SOUTH, WEST
+struct Cell
+{
+    bool wall[4]; // NORTH, EAST, SOUTH, WEST
     bool visited;
 };
 
-class MazeMap {
+class MazeMap
+{
 public:
-    MazeMap(Car_UltraSensors* sensors, MotorDriver* motor);
+    MazeMap(Car_UltraSensors *sensors, MotorDriver *motor);
 
     void initMaze();
     void turnLeft();
@@ -31,11 +40,12 @@ public:
     void updateWalls();
     void printMaze();
     Cell (&getMaze())[MAZE_SIZE][MAZE_SIZE];
+    Position getRobotPosition() const;
 
 private:
-    Car_UltraSensors* sensors;
-    MotorDriver* motor;
-    Cell maze[MAZE_SIZE][MAZE_SIZE]; //maze[2][1]; Cell at row 2, column 1
+    Car_UltraSensors *sensors;
+    MotorDriver *motor;
+    Cell maze[MAZE_SIZE][MAZE_SIZE]; // maze[2][1]; Cell at row 2, column 1
     Position robotPos;
 };
 

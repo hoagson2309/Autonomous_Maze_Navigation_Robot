@@ -1,6 +1,5 @@
 #include <stack>
 #include "MazeExplorer.h"
-#include "../Infrared-sensor/ITR20001.h"
 
 static void directionDelta(int dir, int &dx, int &dy)
 {
@@ -45,7 +44,7 @@ Direction getNextDirection(const Position &from, const Position &to)
         return (Direction)-1;
 }
 
-MazeExplorer::MazeExplorer(MazeMap &maze_map) : maze_map_(maze_map) {}
+MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor) : maze_map_(maze_map), ir_sensor_(ir_sensor) {}
 
 void MazeExplorer::explore()
 {
@@ -56,6 +55,11 @@ void MazeExplorer::explore()
     while (!stk.empty())
     {
 
+        if (ir_sensor_.isGoalDetected())
+        {
+            maze_map_.printMaze();
+            break;
+        }
         Position curr = maze_map_.getRobotPosition();
         auto maze = maze_map_.getMaze();
         maze[curr.y][curr.x].visited = true;
@@ -82,9 +86,7 @@ void MazeExplorer::explore()
             if (!stk.empty())
             {
                 Position back = stk.top();
-                int dx = back.x - curr.x;
-                int dy = back.y - curr.y;
-                int backDir = deltaToDirection(dx, dy);
+                int backDir = getNextDirection(curr, back);
                 if (backDir != -1)
                     move(backDir);
             }
@@ -101,6 +103,7 @@ bool MazeExplorer::canMove(int direction) const
     {
         return false;
     }
+    return true;
 }
 
 void MazeExplorer::move(int direction)
@@ -117,7 +120,8 @@ void MazeExplorer::move(int direction)
             maze_map_.turnRight(), maze_map_.turnRight();
         pos = maze_map_.getRobotPosition();
     }
-    if (canMove(direction)) {
+    if (canMove(direction))
+    {
         maze_map_.moveForward();
         maze_map_.updateWalls();
     }

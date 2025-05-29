@@ -81,3 +81,7 @@ void MazeMap::printMaze() {
 Cell (&MazeMap::getMaze())[MAZE_SIZE][MAZE_SIZE] {
     return maze;
 }
+
+Position MazeMap::getRobotPosition() const {
+    return robotPos;
+}
