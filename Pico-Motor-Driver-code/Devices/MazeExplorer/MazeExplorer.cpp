@@ -1,5 +1,49 @@
 #include <stack>
 #include "MazeExplorer.h"
+#include "../Infrared-sensor/ITR20001.h"
+
+static void directionDelta(int dir, int &dx, int &dy)
+{
+    switch (dir)
+    {
+    case NORTH:
+        dx = 0;
+        dy = 1;
+        break;
+    case EAST:
+        dx = 1;
+        dy = 0;
+        break;
+    case SOUTH:
+        dx = 0;
+        dy = -1;
+        break;
+    case WEST:
+        dx = -1;
+        dy = 0;
+        break;
+    default:
+        dx = 0;
+        dy = 0;
+        break;
+    }
+}
+
+Direction getNextDirection(const Position &from, const Position &to)
+{
+    int dx = to.x - from.x;
+    int dy = to.y - from.y;
+    if (dx == 1 && dy == 0)
+        return EAST;
+    else if (dx == -1 && dy == 0)
+        return WEST;
+    else if (dx == 0 && dy == 1)
+        return NORTH;
+    else if (dx == 0 && dy == -1)
+        return SOUTH;
+    else
+        return (Direction)-1;
+}
 
 MazeExplorer::MazeExplorer(MazeMap &maze_map) : maze_map_(maze_map) {}
 
@@ -11,12 +55,40 @@ void MazeExplorer::explore()
 
     while (!stk.empty())
     {
+
         Position curr = maze_map_.getRobotPosition();
         auto maze = maze_map_.getMaze();
         maze[curr.y][curr.x].visited = true;
         maze_map_.updateWalls();
 
         bool moved = false;
+        for (int dir = 0; dir < 4; ++dir)
+        {
+            int dx, dy;
+            directionDelta(dir, dx, dy);
+            int nx = curr.x + dx;
+            int ny = curr.y + dy;
+            if (canMove(dir) && isWithinBounds(nx, ny) && !maze[ny][nx].visited)
+            {
+                move(dir);
+                stk.push({nx, ny, (Direction)dir});
+                moved = true;
+                break;
+            }
+        }
+        if (!moved)
+        {
+            stk.pop();
+            if (!stk.empty())
+            {
+                Position back = stk.top();
+                int dx = back.x - curr.x;
+                int dy = back.y - curr.y;
+                int backDir = deltaToDirection(dx, dy);
+                if (backDir != -1)
+                    move(backDir);
+            }
+        }
     }
 }
 
@@ -29,4 +101,29 @@ bool MazeExplorer::canMove(int direction) const
     {
         return false;
     }
+}
+
+void MazeExplorer::move(int direction)
+{
+    Position pos = maze_map_.getRobotPosition();
+    while (pos.dir != direction)
+    {
+        int diff = (direction - pos.dir + 4) % 4;
+        if (diff == 1)
+            maze_map_.turnRight();
+        else if (diff == 3)
+            maze_map_.turnLeft();
+        else
+            maze_map_.turnRight(), maze_map_.turnRight();
+        pos = maze_map_.getRobotPosition();
+    }
+    if (canMove(direction)) {
+        maze_map_.moveForward();
+        maze_map_.updateWalls();
+    }
+}
+
+bool MazeExplorer::isWithinBounds(int x, int y) const
+{
+    return x >= 0 && x < MAZE_SIZE && y >= 0 && y < MAZE_SIZE;
 }

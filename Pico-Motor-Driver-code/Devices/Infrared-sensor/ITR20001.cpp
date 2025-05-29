@@ -1,32 +1,37 @@
 #include "ITR20001.h"
 #include "hardware/adc.h"
 
-IRSensor::IRSensor(uint pin) : SENSOR_PIN(pin) {
+IRSensor::IRSensor(uint pins[3]) : SENSOR_PIN[0](pins[0]), SENSOR_PIN[1](pins[1]), SENSOR_PIN[2](pins[2]) {
     setupSensor();
 }
 
 void IRSensor::setupSensor() {
     adc_init(); // Initialize ADC hardware
 
-    // Map GPIO pin to ADC channel
-    if (SENSOR_PIN == 26)
-        adc_gpio_init(26); // ADC0
-    else if (SENSOR_PIN == 27)
-        adc_gpio_init(27); // ADC1
-    else if (SENSOR_PIN == 28)
-        adc_gpio_init(28); // ADC2
+    // Map all sensor pins to ADC function (GPIO 26, 27, 28)
+    for (uint i = 0; i < 3; i++) {
+        if (SENSOR_PIN[i] >= 26 && SENSOR_PIN[i] <= 28) {
+            adc_gpio_init(SENSOR_PIN[i]);
+        }
+    }
 }
 
 float IRSensor::readVoltage() {
-    if (SENSOR_PIN == 26)
-        adc_select_input(0); // ADC0
-    else if (SENSOR_PIN == 27)
-        adc_select_input(1); // ADC1
-    else if (SENSOR_PIN == 28)
-        adc_select_input(2); // ADC2
-
-    uint16_t raw = adc_read(); // 12-bit: 0-4095
-    return (raw / 4095.0f) * 3.3f;
+    float min_voltage = 3.3f;
+    for (int i = 0; i < 3; ++i) {
+        // Select the correct ADC input for each pin
+        if (SENSOR_PIN[i] == 26)
+            adc_select_input(0); // ADC0
+        else if (SENSOR_PIN[i] == 27)
+            adc_select_input(1); // ADC1
+        else if (SENSOR_PIN[i] == 28)
+            adc_select_input(2); // ADC2
+        uint16_t raw = adc_read(); // 12-bit: 0-4095
+        float voltage = (raw / 4095.0f) * 3.3f;
+        if (voltage < min_voltage)  
+            min_voltage = voltage;
+    }
+    return min_voltage;
 }
 
 // Thresholds need tuning based on testing

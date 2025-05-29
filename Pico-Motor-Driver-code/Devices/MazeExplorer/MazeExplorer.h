@@ -1,5 +1,9 @@
 #include "../MazeMap/MazeMap.h"
 
+static void directionDelta(int dir, int &dx, int &dy);
+
+Direction getNextDirection(const Position &from, const Position &to);
+
 class MazeExplorer
 {
 public:

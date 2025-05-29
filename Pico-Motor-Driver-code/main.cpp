@@ -24,7 +24,8 @@ int main(void)
     auto car_sensors = Car_UltraSensors(l_sensor,r_sensor,f_sensor);
     std::cout << "Sensor_Init\n";
 
-    auto infrared = IRSensor(18);
+    uint infrared_pins[3] = {26, 27, 28};
+    auto infrared = IRSensor(infrared_pins);
 
     auto motor_driver = MotorDriver();   
     std::cout << "Motor_Init\n";
