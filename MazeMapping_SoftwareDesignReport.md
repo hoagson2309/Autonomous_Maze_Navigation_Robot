@@ -108,9 +108,9 @@ MazeMap --> MotorDriver
   - Converts relative sensor data to absolute wall positions using current orientation
   - Updates the maze grid with wall positions using:
 ```cpp
-if (front < 10) maze[y][x].wall[robotPos.dir] = true;
-if (left < 10) maze[y][x].wall[(robotPos.dir+3)%4] = true; 
-if (right < 10) maze[y][x].wall[(robotPos.dir+1)%4] = true;
+if (front < 25) maze[y][x].wall[robotPos.dir] = true;
+if (left < 25) maze[y][x].wall[(robotPos.dir+3)%4] = true; 
+if (right < 25) maze[y][x].wall[(robotPos.dir+1)%4] = true;
 ```
 - Movement control methods:
     - `turnLeft()/turnRight()`: Execute 90° turns while updating orientation
