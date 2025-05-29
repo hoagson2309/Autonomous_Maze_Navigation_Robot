@@ -30,7 +30,7 @@ public:
     void moveForward();
     void updateWalls();
     void printMaze();
-    const Cell (&getMaze() const)[MAZE_SIZE][MAZE_SIZE];
+    Cell (&getMaze())[MAZE_SIZE][MAZE_SIZE];
 
 private:
     USSensor* sensor;

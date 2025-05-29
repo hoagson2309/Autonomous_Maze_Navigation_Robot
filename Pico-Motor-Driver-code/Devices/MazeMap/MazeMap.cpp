@@ -86,6 +86,6 @@ void MazeMap::printMaze() {
     }
 }
 
-const Cell (&MazeMap::getMaze() const)[MAZE_SIZE][MAZE_SIZE] {
+Cell (&MazeMap::getMaze())[MAZE_SIZE][MAZE_SIZE] {
     return maze;
 }
