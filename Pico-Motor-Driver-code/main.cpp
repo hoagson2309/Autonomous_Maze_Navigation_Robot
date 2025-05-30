@@ -7,6 +7,9 @@
 
 #include "servo.h"
 
+const auto avoid_zone = 15.0f;
+const auto speed = 75;
+
 int main(void)
 {    
     stdio_init_all();
@@ -15,22 +18,20 @@ int main(void)
         return 1;
     }
 
-    const auto avoid_zone = 15.0f;
-    const auto speed = 50;
-
+// Sensors
     auto f_sensor = USSensor(0, 1);
     auto l_sensor = USSensor(2, 3);
     auto r_sensor = USSensor(4, 5);
     auto car_sensors = Car_UltraSensors(l_sensor,r_sensor,f_sensor);
-    std::cout << "Sensor_Init\n";
+    distances distance = car_sensors.read_all();
 
     uint infrared_pins[3] = {26, 27, 28};
     auto infrared = IRSensor(infrared_pins);
 
-    auto motor_driver = MotorDriver();   
-    std::cout << "Motor_Init\n";
-    distances distance = car_sensors.read_all();
+// Motors
+    auto motor_driver = MotorDriver();
 
+// Timer
     absolute_time_t start_time, end_time;
     bool started = false;
     bool goal_reached = false;
@@ -45,7 +46,7 @@ int main(void)
             std::cout << "Start line detected — timer started\n";
         }
 
-        if (started && !reached_goal) {
+        if (started && !goal_reached) {
             // normal driving logic
             motor_driver.center_the_car(distance.left, distance.right);
             DEV_Delay_ms(10);

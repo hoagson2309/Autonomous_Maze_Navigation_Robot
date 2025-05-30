@@ -14,6 +14,7 @@ include_directories(./Devices/Sensor)
 include_directories(./Devices/Servo)
 include_directories(./Devices/Infrared-sensor)
 include_directories(./Devices/Maze_Solver)
+include_directories(./Devices/MazeExplorer)
 include_directories(./Devices/MazeMap)
 
 # Generate executable file

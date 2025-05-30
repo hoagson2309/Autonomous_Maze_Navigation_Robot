@@ -1,7 +1,10 @@
 #include "ITR20001.h"
 #include "hardware/adc.h"
 
-IRSensor::IRSensor(uint pins[3]) : SENSOR_PIN[0](pins[0]), SENSOR_PIN[1](pins[1]), SENSOR_PIN[2](pins[2]) {
+IRSensor::IRSensor(uint pins[3]) {
+    for (int i = 0; i < 3; ++i) {
+        SENSOR_PIN[i] = pins[i];
+    }
     setupSensor();
 }
 
@@ -47,5 +50,5 @@ bool IRSensor::isGoalDetected() {
 
 bool IRSensor::isStartLineDetected() {
     float v = readVoltage();
-    return 2.2f > v > 0.20f;
+    return (v > 0.20f && v < 2.2f);
 }
