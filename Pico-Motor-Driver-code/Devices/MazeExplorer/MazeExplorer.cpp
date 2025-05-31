@@ -1,4 +1,3 @@
-#include <stack>
 #include "MazeExplorer.h"
 
 static void directionDelta(int dir, int &dx, int &dy)
@@ -46,7 +45,7 @@ Direction getNextDirection(const Position &from, const Position &to)
 
 MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor) : maze_map_(maze_map), ir_sensor_(ir_sensor) {}
 
-void MazeExplorer::explore()
+std::vector<Position> MazeExplorer::explore()
 {
     std::stack<Position> stk;
     Position start = maze_map_.getRobotPosition();
@@ -58,6 +57,7 @@ void MazeExplorer::explore()
         if (ir_sensor_.isGoalDetected())
         {
             maze_map_.printMaze();
+            return stackToPath(stk);
             break;
         }
         Position curr = maze_map_.getRobotPosition();
@@ -66,7 +66,13 @@ void MazeExplorer::explore()
         maze_map_.updateWalls();
 
         bool moved = false;
-        for (int dir = 0; dir < 4; ++dir)
+        int dir_order[4];
+        dir_order[0] = (curr.dir + 1) % 4; // right
+        dir_order[1] = curr.dir;           // straight
+        dir_order[2] = (curr.dir + 3) % 4; // left
+        dir_order[3] = (curr.dir + 2) % 4; // back
+
+        for (int dir : dir_order)
         {
             int dx, dy;
             directionDelta(dir, dx, dy);
@@ -92,6 +98,7 @@ void MazeExplorer::explore()
             }
         }
     }
+    return stackToPath(stk);
 }
 
 bool MazeExplorer::canMove(int direction) const
@@ -106,8 +113,7 @@ bool MazeExplorer::canMove(int direction) const
     return true;
 }
 
-void MazeExplorer::move(int direction)
-{
+void MazeExplorer::turnToDirection(int direction) {
     Position pos = maze_map_.getRobotPosition();
     while (pos.dir != direction)
     {
@@ -120,6 +126,11 @@ void MazeExplorer::move(int direction)
             maze_map_.turnRight(), maze_map_.turnRight();
         pos = maze_map_.getRobotPosition();
     }
+}
+
+void MazeExplorer::move(int direction)
+{
+    turnToDirection(direction);
     if (canMove(direction))
     {
         maze_map_.moveForward();
@@ -130,4 +141,15 @@ void MazeExplorer::move(int direction)
 bool MazeExplorer::isWithinBounds(int x, int y) const
 {
     return x >= 0 && x < MAZE_SIZE && y >= 0 && y < MAZE_SIZE;
+}
+
+std::vector<Position> MazeExplorer::stackToPath(const std::stack<Position>& stk) const
+{
+    std::vector<Position> path;
+    std::stack<Position> temp = stk;
+    while (!temp.empty()) {
+        path.push_back(temp.top());
+        temp.pop();
+    }
+    return path;
 }
