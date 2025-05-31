@@ -16,23 +16,24 @@ void MazeMap::initMaze() {                                //initialize the maze
     }
 }
 
+const auto speed = 75;
+
 void MazeMap::turnLeft() {
-    motor->Car_Run(turnleft, 50);         //command robot to turn 90 degree left
-    DEV_Delay_ms(turn_90deg);
+    motor->Car_Run(turnleft, speed);         //command robot to turn 90 degree left
     motor->Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 3) % 4); //left turn: +3 % 4 = -1 mod 4 = rotate counter-clockwise.
 }
 
 void MazeMap::turnRight() {
-    motor->Car_Run(turnright, 50);         //command robot to turn 90 degree right
+    motor->Car_Run(turnright, speed);         //command robot to turn 90 degree right
     DEV_Delay_ms(turn_90deg);
     motor->Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
 
 void MazeMap::moveForward() {   
-    motor->Car_Run(forward, 50);      //move forward a fixed amount
-    DEV_Delay_ms(500); 
+    motor->Car_Run(forward, speed);      //move forward a fixed amount
+    DEV_Delay_ms(500); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCKfo
     motor->Car_Run(brake, 0);
 
     // Save old position in case we hit a wall or boundary
