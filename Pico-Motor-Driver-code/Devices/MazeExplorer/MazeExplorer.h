@@ -1,3 +1,6 @@
+#ifndef __MAZE_EXPLORER_H_
+#define __MAZE_EXPLORER_H_
+
 #include <vector>
 #include <stack>
 #include "../MazeMap/MazeMap.h"
@@ -26,3 +29,5 @@ private:
     MotorDriver &motor_driver_;
     bool isWithinBounds(int x, int y) const;
 };
+
+#endif

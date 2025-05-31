@@ -1,3 +1,6 @@
+#ifndef __PATH_FOLLOW_H_
+#define __PATH_FOLLOW_H_
+
 #include <vector>
 #include "../MazeMap/MazeMap.h"
 #include "../MazeExplorer/MazeExplorer.h"
@@ -20,3 +23,5 @@ private:
     bool moveToNext(const Position &next);
     bool isPathClear() const;
 };
+
+#endif
