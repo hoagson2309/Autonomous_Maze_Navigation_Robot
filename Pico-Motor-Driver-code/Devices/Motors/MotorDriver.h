@@ -39,7 +39,7 @@
 #define MOTORD 3
 
 #define turn_90deg 450
-#define turn_180deg 750
+#define turn_180deg (turn_90deg*2)
 
 typedef enum
 {   
@@ -52,9 +52,11 @@ typedef enum
 {
     forward = 0,
     backward,
+    goleft,
+    goright,
     turnleft,
     turnright,
-    tankturn,
+    turnaround,
     brake,
     lateralright,
     lateralleft,

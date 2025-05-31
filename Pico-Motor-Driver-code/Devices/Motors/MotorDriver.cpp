@@ -60,23 +60,38 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
             Motor_Run(MOTORC, BACKWARD, speed);
             Motor_Run(MOTORD, BACKWARD, speed);
             break;
-        case turnleft:
+        case goleft:
             Motor_Run(MOTORA, FORWARD, speed);
-            Motor_Run(MOTORB, FORWARD, speed/2);
+            Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, FORWARD, speed);
             Motor_Run(MOTORD, FORWARD, speed/2);
             break;
-        case turnright:
+        case goright:
             Motor_Run(MOTORA, FORWARD, speed/2);
             Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, FORWARD, speed/2);
             Motor_Run(MOTORD, FORWARD, speed);
             break;
-        case tankturn:
+        case turnleft:
+            Motor_Run(MOTORA, FORWARD, speed);
+            Motor_Run(MOTORB, BACKWARD, speed);
+            Motor_Run(MOTORC, FORWARD, speed);
+            Motor_Run(MOTORD, BACKWARD, speed);
+            DEV_Delay_ms(turn_90deg);
+            break;
+        case turnright:
             Motor_Run(MOTORA, BACKWARD, speed);
             Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, BACKWARD, speed);
             Motor_Run(MOTORD, FORWARD, speed);
+            DEV_Delay_ms(turn_90deg);
+            break;
+        case turnaround:
+            Motor_Run(MOTORA, BACKWARD, speed);
+            Motor_Run(MOTORB, FORWARD, speed);
+            Motor_Run(MOTORC, BACKWARD, speed);
+            Motor_Run(MOTORD, FORWARD, speed);
+            DEV_Delay_ms(turn_180deg);
             break;
         case brake:
             Motor_Run(MOTORA, BRAKE, speed);
