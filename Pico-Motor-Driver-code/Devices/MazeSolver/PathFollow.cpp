@@ -1,7 +1,7 @@
 #include "PathFollow.h"
 
-PathFollow::PathFollow(MazeMap &maze_map, Car_UltraSensors &sensors)
-    : maze_map_(maze_map), sensors_(sensors) {}
+PathFollow::PathFollow(MazeMap &maze_map, Car_UltraSensors &sensors, MotorDriver &motor_driver)
+    : maze_map_(maze_map), sensors_(sensors), motor_driver_(motor_driver) {}
 
 bool PathFollow::followPath(const std::vector<Position> &path, int num_moves)
 {
@@ -54,6 +54,10 @@ bool PathFollow::moveToNext(const Position &next)
     {
         return false;
     }
+
+    distances d = sensors_.read_all();
+    motor_driver_.center_the_car(d.left, d.right);
+
     maze_map_.moveForward();
     return true;
 }

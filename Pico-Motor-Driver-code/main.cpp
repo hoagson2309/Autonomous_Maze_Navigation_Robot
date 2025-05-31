@@ -52,12 +52,13 @@ int main(void)
     std::cout << "Start line detected. Beginning maze exploration..." << std::endl;
 
     // 1. Explore the maze and search for treasure, get path to treasure
-    MazeExplorer explorer(maze_map, infrared);
+    MazeExplorer explorer(maze_map, infrared, car_sensors, motor_driver);
     std::vector<Position> path_to_treasure = explorer.explore();
+
     goal_reached = true;
     end_time = get_absolute_time();
-
     int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
+
     std::cout << "Gold coin detected — timer stopped\n";
     std::cout << "Time taken from start to treasure: " << time_ms << " ms\n";
 
@@ -65,7 +66,7 @@ int main(void)
 
     // 2. Return to entrance using the path (reverse the path to treasure)
 
-    PathFollow path_follower(maze_map, car_sensors);
+    PathFollow path_follower(maze_map, car_sensors, motor_driver);
     std::cout << "Returning to entrance..." << std::endl;
     path_follower.followPath(path_to_treasure);
 
