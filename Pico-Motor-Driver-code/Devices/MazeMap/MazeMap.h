@@ -1,5 +1,5 @@
-#ifndef MAZEMAP_H
-#define MAZEMAP_H
+#ifndef __MAZEMAP_H_
+#define __MAZEMAP_H_
 
 #include "../Motors/MotorDriver.h"
 #include "../Sensor/HC-SR04.h"

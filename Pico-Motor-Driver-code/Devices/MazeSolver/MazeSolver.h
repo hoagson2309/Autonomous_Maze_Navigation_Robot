@@ -2,7 +2,10 @@
 #define __MAZESOLVER_H_
 
 #include <vector>
-#include "MazeMap.h"
+#include <queue>
+#include <unordered_map>
+#include <algorithm>
+#include "../MazeMap/MazeMap.h"
 
 struct Node
 {

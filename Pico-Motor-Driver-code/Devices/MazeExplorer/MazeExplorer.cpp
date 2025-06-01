@@ -43,8 +43,8 @@ Direction getNextDirection(const Position &from, const Position &to)
         return (Direction)-1;
 }
 
-MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor) : maze_map_(maze_map), ir_sensor_(ir_sensor) {}
-
+MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
+    : maze_map_(maze_map), ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
 std::vector<Position> MazeExplorer::explore()
 {
     std::stack<Position> stk;
@@ -135,6 +135,9 @@ void MazeExplorer::move(int direction)
     {
         maze_map_.moveForward();
         maze_map_.updateWalls();
+
+        distances d = ultra_sensors_.read_all();
+        motor_driver_.center_the_car(d.left, d.right);
     }
 }
 

@@ -1,5 +1,4 @@
 #include "MazeSolver.h"
-#include <queue>
 
 MazeSolver::MazeSolver(MazeMap &maze_map)
     : maze_map_(&maze_map) {}
