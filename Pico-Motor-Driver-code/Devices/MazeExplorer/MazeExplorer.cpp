@@ -92,6 +92,7 @@ std::vector<Position> MazeExplorer::explore()
                 move(dir);
                 stk.push({nx, ny, (Direction)dir});
                 moved = true;
+                std::cout << "Moved to (" << nx << ", " << ny << ")." << "\n";
                 break;
             }
         }
@@ -128,6 +129,7 @@ void MazeExplorer::turnToDirection(int direction)
     Position pos = maze_map_.getRobotPosition();
     while (pos.dir != direction)
     {
+        std::cout << "Turning from " << pos.dir << " to " << direction << "\n";
         int diff = (direction - pos.dir + 4) % 4;
         if (diff == 1)
             maze_map_.turnRight();
