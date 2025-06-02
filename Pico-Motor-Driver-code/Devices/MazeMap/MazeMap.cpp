@@ -26,7 +26,6 @@ void MazeMap::turnLeft() {
 
 void MazeMap::turnRight() {
     motor->Car_Run(turnright, speed);         //command robot to turn 90 degree right
-    DEV_Delay_ms(turn_90deg);
     motor->Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
