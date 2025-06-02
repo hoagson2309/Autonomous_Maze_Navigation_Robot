@@ -1,7 +1,7 @@
 #include "MazeMap.h"
 
 MazeMap::MazeMap(Car_UltraSensors* sensors, MotorDriver* motor) : sensors(sensors), motor(motor) {
-    robotPos = {0, 0, NORTH};
+    robotPos = {10, 10, NORTH};
     initMaze();
 }
 

@@ -45,6 +45,7 @@ Direction getNextDirection(const Position &from, const Position &to)
 
 MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
     : maze_map_(maze_map), ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
+
 std::vector<Position> MazeExplorer::explore()
 {
     std::stack<Position> stk;
@@ -113,7 +114,8 @@ bool MazeExplorer::canMove(int direction) const
     return true;
 }
 
-void MazeExplorer::turnToDirection(int direction) {
+void MazeExplorer::turnToDirection(int direction)
+{
     Position pos = maze_map_.getRobotPosition();
     while (pos.dir != direction)
     {
@@ -146,11 +148,12 @@ bool MazeExplorer::isWithinBounds(int x, int y) const
     return x >= 0 && x < MAZE_SIZE && y >= 0 && y < MAZE_SIZE;
 }
 
-std::vector<Position> MazeExplorer::stackToPath(const std::stack<Position>& stk) const
+std::vector<Position> MazeExplorer::stackToPath(const std::stack<Position> &stk) const
 {
     std::vector<Position> path;
     std::stack<Position> temp = stk;
-    while (!temp.empty()) {
+    while (!temp.empty())
+    {
         path.push_back(temp.top());
         temp.pop();
     }

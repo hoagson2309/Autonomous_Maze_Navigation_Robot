@@ -5,7 +5,7 @@
 #include "../Sensor/HC-SR04.h"
 #include <stdio.h>
 
-#define MAZE_SIZE 5
+#define MAZE_SIZE 20
 
 enum Direction
 {
