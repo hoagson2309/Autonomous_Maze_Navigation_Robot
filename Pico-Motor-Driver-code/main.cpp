@@ -39,16 +39,10 @@ int main(void)
 
     // Timer
     absolute_time_t start_time, end_time;
-    bool started = false;
     bool goal_reached = false;
 
     // Wait for start line
-    while (!infrared.isStartLineDetected())
-    {
-        DEV_Delay_ms(100);
-    }
     start_time = get_absolute_time();
-    started = true;
     std::cout << "Start line detected. Beginning maze exploration..." << std::endl;
 
     // 1. Explore the maze and search for treasure, get path to treasure
@@ -61,7 +55,6 @@ int main(void)
 
     std::cout << "Gold coin detected — timer stopped\n";
     std::cout << "Time taken from start to treasure: " << time_ms << " ms\n";
-
     std::cout << "Treasure found! Maze mapped." << std::endl;
 
     // 2. Return to entrance using the path (reverse the path to treasure)
