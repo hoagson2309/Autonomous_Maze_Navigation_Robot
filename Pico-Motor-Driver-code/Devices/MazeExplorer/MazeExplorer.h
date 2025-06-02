@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <stack>
+#include <iostream>
 #include "../MazeMap/MazeMap.h"
 #include "../Infrared-sensor/ITR20001.h"
 #include "../Sensor/HC-SR04.h"

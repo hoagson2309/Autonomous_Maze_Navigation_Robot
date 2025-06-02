@@ -54,6 +54,7 @@ std::vector<Position> MazeExplorer::explore()
 
     while (!stk.empty())
     {
+        std::cout << "------------------------------------\n";
 
         if (ir_sensor_.isGoalDetected())
         {
@@ -65,6 +66,10 @@ std::vector<Position> MazeExplorer::explore()
         auto maze = maze_map_.getMaze();
         maze[curr.y][curr.x].visited = true;
         maze_map_.updateWalls();
+        std::cout << maze[curr.y][curr.x].wall[0] << " " // North
+                  << maze[curr.y][curr.x].wall[1] << " " // East
+                  << maze[curr.y][curr.x].wall[2] << " " // South
+                  << maze[curr.y][curr.x].wall[3] << "\n"; // West
 
         bool moved = false;
         int dir_order[4];
@@ -79,6 +84,7 @@ std::vector<Position> MazeExplorer::explore()
             directionDelta(dir, dx, dy);
             int nx = curr.x + dx;
             int ny = curr.y + dy;
+            std::cout << "Checking direction: " << dir << " (nx: " << nx << ", ny: " << ny << ")\n";
             if (canMove(dir) && isWithinBounds(nx, ny) && !maze[ny][nx].visited)
             {
                 move(dir);
@@ -89,6 +95,7 @@ std::vector<Position> MazeExplorer::explore()
         }
         if (!moved)
         {
+            std::cout << "No valid moves from (" << curr.x << ", " << curr.y << ").\n";
             stk.pop();
             if (!stk.empty())
             {
