@@ -60,7 +60,6 @@ std::vector<Position> MazeExplorer::explore()
         {
             maze_map_.printMaze();
             return stackToPath(stk);
-            break;
         }
         Position curr = maze_map_.getRobotPosition();
         auto maze = maze_map_.getMaze();

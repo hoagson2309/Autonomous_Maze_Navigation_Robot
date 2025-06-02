@@ -1,0 +1,149 @@
+#include "MazeExplorer2.h"
+
+MazeExplorer2::MazeExplorer2(IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
+    : ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
+
+void MazeExplorer2::turn(Direction dir)
+{
+    switch (dir)
+    {
+    case RIGHT:
+        motor_driver_.Car_Run(turnright, 75);
+        robotDir_ = (Compass)((robotDir_ + 1) % 4);
+        break;
+    case LEFT:
+        motor_driver_.Car_Run(turnleft, 75);
+        robotDir_ = (Compass)((robotDir_ + 3) % 4);
+        break;
+    case BACKWARD:
+        motor_driver_.Car_Run(turnaround, 75);
+        robotDir_ = (Compass)((robotDir_ + 2) % 4);
+        break;
+    default:
+        break;
+    }
+}
+
+void MazeExplorer2::turnTowards(Cell cell)
+{
+    int dx = cell.x - robotPos_.x;
+    int dy = cell.y - robotPos_.y;
+
+    if (dx == 1 && dy == 0)
+    {
+        turn((Direction)((4 - robotDir_ + EAST) % 4));
+    }
+    else if (dx == -1 && dy == 0)
+    {
+        turn((Direction)((4 - robotDir_ + WEST) % 4));
+    }
+    else if (dx == 0 && dy == 1)
+    {
+        turn((Direction)((4 - robotDir_ + NORTH) % 4));
+    }
+    else if (dx == 0 && dy == -1)
+    {
+        turn((Direction)((4 - robotDir_ + SOUTH) % 4));
+    }
+    else
+    {
+        std::cerr << "Error: Invalid direction to turn towards.\n";
+    }
+}
+
+void MazeExplorer2::moveForward(uint distance)
+{
+    motor_driver_.Car_Run(forward, 75);
+    DEV_Delay_ms(1000 * distance);
+    motor_driver_.Car_Run(brake, 0);
+}
+
+std::vector<bool> MazeExplorer2::readWalls()
+{
+    std::vector<bool> sensor_data(3, 0);
+    distances d = ultra_sensors_.read_all();
+    sensor_data[0] = d.right < 15;
+    sensor_data[1] = d.front < 15;
+    sensor_data[2] = d.left < 15;
+    // std::cout << "Sensor data: Right: " << sensor_data[0] << ", Front: " << sensor_data[1] << ", Left: " << sensor_data[2] << "\n";
+    return sensor_data;
+}
+
+void MazeExplorer2::updatePosition()
+{
+    switch (robotDir_)
+    {
+    case NORTH:
+        robotPos_.y -= 1;
+        break;
+    case EAST:
+        robotPos_.x += 1;
+        break;
+    case SOUTH:
+        robotPos_.y += 1;
+        break;
+    case WEST:
+        robotPos_.x -= 1;
+        break;
+    default:
+        std::cerr << "Error: Invalid robot direction.\n";
+        break;
+    }
+}
+
+void MazeExplorer2::backtrack()
+{
+    while (!intersections_.empty() && (robotPos_.x != intersections_.back().x || robotPos_.y != intersections_.back().y))
+    {
+        path_.pop_back();
+        turnTowards(path_.back());
+        moveForward();
+        updatePosition();
+    }
+}
+
+void MazeExplorer2::explore()
+{
+    path_.push_back(robotPos_);
+    std::vector<bool> walls = readWalls();
+    while (!path_.empty())
+    {
+        if (ir_sensor_.isGoalDetected())
+        {
+            std::cout << "Goal detected! Stopping exploration.\n";
+            return;
+        }
+
+        // Check if the robot on an intersection
+        if (walls[0] + walls[1] + walls[2] < 2)
+        {
+            intersections_.push_back(robotPos_);
+        }
+
+        // Check if the robot is at a dead end
+        if (walls[0] + walls[1] + walls[2] == 3)
+        {
+            std::cout << "Dead end detected at (" << robotPos_.x << ", " << robotPos_.y << "). Backtracking...\n";
+            backtrack();
+            continue;
+        }
+
+        // move based on wall detection
+        if (!walls[0])
+        {
+            turn(RIGHT);
+        }
+        else if (!walls[1])
+        {
+        }
+        else if (!walls[2])
+        {
+            turn(LEFT);
+        }
+        moveForward();
+        updatePosition();
+        path_.push_back(robotPos_);
+        walls = readWalls();
+        std::cout << "Path length: " << path_.size() << "\n";
+    }
+}
