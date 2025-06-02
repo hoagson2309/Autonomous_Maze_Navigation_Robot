@@ -9,7 +9,7 @@
 #include "../Sensor/HC-SR04.h"
 #include "../Motors/MotorDriver.h"
 
-static void directionDelta(int dir, int &dx, int &dy);
+void directionDelta(int dir, int &dx, int &dy);
 
 Direction getNextDirection(const Position &from, const Position &to);
 

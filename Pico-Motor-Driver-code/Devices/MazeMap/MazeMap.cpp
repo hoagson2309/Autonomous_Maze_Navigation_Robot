@@ -64,9 +64,9 @@ void MazeMap::updateWalls() {                    //use ultrasonic sensor to dete
     int x = robotPos.x, y = robotPos.y;
 
     // convert relative readings to absolute directions
-    if (d.front < 25) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
-    if (d.left < 25)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
-    if (d.right < 25) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
+    if (d.front < 15) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
+    if (d.left < 15)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
+    if (d.right < 15) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
 }
 
 void MazeMap::printMaze() {

@@ -1,6 +1,6 @@
 #include "MazeExplorer.h"
 
-static void directionDelta(int dir, int &dx, int &dy)
+void directionDelta(int dir, int &dx, int &dy)
 {
     switch (dir)
     {
@@ -55,8 +55,6 @@ std::vector<Position> MazeExplorer::explore()
     while (!stk.empty())
     {
         std::cout << "------------------------------------\n";
-        maze_map_.printMaze();
-        std::cout << "------------------------------------\n";
 
         if (ir_sensor_.isGoalDetected())
         {
@@ -69,8 +67,8 @@ std::vector<Position> MazeExplorer::explore()
         maze[curr.y][curr.x].visited = true;
         maze_map_.updateWalls();
         std::cout << "  " << maze[curr.y][curr.x].wall[0] << "\n"  // North
-                  << maze[curr.y][curr.x].wall[3] << "   "          // West
-                  << maze[curr.y][curr.x].wall[1] << "\n"         // East
+                  << maze[curr.y][curr.x].wall[3] << "   "         // West
+                  << maze[curr.y][curr.x].wall[1] << "\n"          // East
                   << "  " << maze[curr.y][curr.x].wall[2] << "\n"; // South
 
         bool moved = false;
@@ -114,6 +112,8 @@ std::vector<Position> MazeExplorer::explore()
             }
         }
     }
+    std::cout << "MazeExplorer::explore() finished: stack empty, returning path.\n";
+
     return stackToPath(stk);
 }
 

@@ -42,7 +42,7 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
 {
     if (speed > 100) {
         speed = 100;
-    } else if (speed < 0) {
+    } else if (speed <= 0) {
         speed = 0;
     }
 

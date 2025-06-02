@@ -26,7 +26,7 @@ int main(void)
     auto l_sensor = USSensor(2, 3);
     auto r_sensor = USSensor(4, 5);
     auto car_sensors = Car_UltraSensors(l_sensor, r_sensor, f_sensor);
-    distances distance = car_sensors.read_all();
+    // distances distance = car_sensors.read_all();
 
     uint infrared_pins[3] = {26, 27, 28};
     auto infrared = IRSensor(infrared_pins);
@@ -39,7 +39,6 @@ int main(void)
 
     // Timer
     absolute_time_t start_time, end_time;
-    bool goal_reached = false;
 
     // Wait for start line
     start_time = get_absolute_time();
@@ -49,7 +48,6 @@ int main(void)
     MazeExplorer explorer(maze_map, infrared, car_sensors, motor_driver);
     std::vector<Position> path_to_treasure = explorer.explore();
 
-    goal_reached = true;
     end_time = get_absolute_time();
     int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
 
