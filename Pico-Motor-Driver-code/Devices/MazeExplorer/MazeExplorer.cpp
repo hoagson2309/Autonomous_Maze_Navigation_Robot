@@ -80,6 +80,7 @@ std::vector<Position> MazeExplorer::explore()
 
         for (int dir : dir_order)
         {
+            DEV_Delay_ms(500);
             int dx, dy;
             directionDelta(dir, dx, dy);
             int nx = curr.x + dx;
