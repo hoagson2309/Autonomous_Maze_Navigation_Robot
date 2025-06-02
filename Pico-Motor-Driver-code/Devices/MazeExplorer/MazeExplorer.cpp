@@ -66,10 +66,10 @@ std::vector<Position> MazeExplorer::explore()
         auto maze = maze_map_.getMaze();
         maze[curr.y][curr.x].visited = true;
         maze_map_.updateWalls();
-        std::cout << maze[curr.y][curr.x].wall[0] << " " // North
-                  << maze[curr.y][curr.x].wall[1] << " " // East
-                  << maze[curr.y][curr.x].wall[2] << " " // South
-                  << maze[curr.y][curr.x].wall[3] << "\n"; // West
+        std::cout << " " << maze[curr.y][curr.x].wall[0] << "\n" // North
+                  << maze[curr.y][curr.x].wall[3] << " " // West
+                  << maze[curr.y][curr.x].wall[1] << "\n" // East
+                  << " " << maze[curr.y][curr.x].wall[2] << "\n"; // South
 
         bool moved = false;
         int dir_order[4];
@@ -88,6 +88,7 @@ std::vector<Position> MazeExplorer::explore()
             std::cout << "Checking direction: " << dir << " (nx: " << nx << ", ny: " << ny << ")\n";
             if (canMove(dir) && isWithinBounds(nx, ny) && !maze[ny][nx].visited)
             {
+                std::cout << "Moving to (" << nx << ", " << ny << ") in direction " << dir << "\n";
                 move(dir);
                 stk.push({nx, ny, (Direction)dir});
                 moved = true;
@@ -96,7 +97,7 @@ std::vector<Position> MazeExplorer::explore()
         }
         if (!moved)
         {
-            std::cout << "No valid moves from (" << curr.x << ", " << curr.y << ").\n";
+            std::cout << "No valid moves from (" << curr.x << ", " << curr.y << "). Backtrackking...\n";
             stk.pop();
             if (!stk.empty())
             {
