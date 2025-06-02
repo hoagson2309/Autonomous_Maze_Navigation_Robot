@@ -55,6 +55,8 @@ std::vector<Position> MazeExplorer::explore()
     while (!stk.empty())
     {
         std::cout << "------------------------------------\n";
+        maze_map_.printMaze();
+        std::cout << "------------------------------------\n";
 
         if (ir_sensor_.isGoalDetected())
         {
@@ -66,10 +68,10 @@ std::vector<Position> MazeExplorer::explore()
         auto maze = maze_map_.getMaze();
         maze[curr.y][curr.x].visited = true;
         maze_map_.updateWalls();
-        std::cout << " " << maze[curr.y][curr.x].wall[0] << "\n" // North
-                  << maze[curr.y][curr.x].wall[3] << " " // West
-                  << maze[curr.y][curr.x].wall[1] << "\n" // East
-                  << " " << maze[curr.y][curr.x].wall[2] << "\n"; // South
+        std::cout << "  " << maze[curr.y][curr.x].wall[0] << "\n"  // North
+                  << maze[curr.y][curr.x].wall[3] << "   "          // West
+                  << maze[curr.y][curr.x].wall[1] << "\n"         // East
+                  << "  " << maze[curr.y][curr.x].wall[2] << "\n"; // South
 
         bool moved = false;
         int dir_order[4];
@@ -90,9 +92,12 @@ std::vector<Position> MazeExplorer::explore()
             {
                 std::cout << "Moving to (" << nx << ", " << ny << ") in direction " << dir << "\n";
                 move(dir);
+                Position afterMove = maze_map_.getRobotPosition();
+                std::cout << "Robot actual position after move: (" << afterMove.x << ", " << afterMove.y << ", dir=" << afterMove.dir << ")\n";
                 stk.push({nx, ny, (Direction)dir});
                 moved = true;
                 std::cout << "Moved to (" << nx << ", " << ny << ")." << "\n";
+                std::cout << "Current stack size: " << stk.size() << "\n";
                 break;
             }
         }
