@@ -12,15 +12,15 @@ void MazeExplorer2::turn(Direction_E dir)
         robotDir_ = (Compass_E)((robotDir_ + 1) % 4);
         std::cout << "Turning right, new direction: " << robotDir_ << "\n";
         break;
-    case TURN_LEFT:
-        motor_driver_.Car_Run(turnleft, 75);
-        robotDir_ = (Compass_E)((robotDir_ + 3) % 4);
-        std::cout << "Turning left, new direction: " << robotDir_ << "\n";
-        break;
     case TURN_BACKWARD:
         motor_driver_.Car_Run(turnaround, 75);
         robotDir_ = (Compass_E)((robotDir_ + 2) % 4);
         std::cout << "Turning around, new direction: " << robotDir_ << "\n";
+        break;
+    case TURN_LEFT:
+        motor_driver_.Car_Run(turnleft, 75);
+        robotDir_ = (Compass_E)((robotDir_ + 3) % 4);
+        std::cout << "Turning left, new direction: " << robotDir_ << "\n";
         break;
     default:
         break;
@@ -51,6 +51,7 @@ void MazeExplorer2::turnTowards(Cell_E cell)
     else
     {
         std::cerr << "Error: Invalid direction to turn towards.\n";
+        exit(1);
     }
 }
 
@@ -91,34 +92,114 @@ void MazeExplorer2::updatePosition()
         break;
     default:
         std::cerr << "Error: Invalid robot direction.\n";
-        break;
+        exit(1);
     }
     std::cout << "Updated robot position: (" << robotPos_.x << ", " << robotPos_.y << ")\n";
 }
 
-void MazeExplorer2::backtrack()
+bool MazeExplorer2::canExplore(Direction_E direction) const
 {
-    while (!intersections_.empty() && (robotPos_.x != intersections_.back().x || robotPos_.y != intersections_.back().y))
+    Compass_E newdir = (Compass_E)((robotDir_ + direction) % 4);
+    Cell_E target_path = path_[path_.size() - 2];
+    switch (newdir)
+    {
+    case FACING_NORTH:
+        if (target_path.x != robotPos_.x || target_path.y != robotPos_.y - 1)
+        {
+            return true;
+        }
+        return false;
+    case FACING_EAST:
+        if (target_path.x != robotPos_.x + 1 || target_path.y != robotPos_.y)
+        {
+            return true;
+        }
+        return false;
+    case FACING_SOUTH:
+        if (target_path.x != robotPos_.x || target_path.y != robotPos_.y + 1)
+        {
+            return true;
+        }
+        return false;
+    case FACING_WEST:
+        if (target_path.x != robotPos_.x - 1 || target_path.y != robotPos_.y)
+        {
+            return true;
+        }
+        return false;
+    default:
+        std::cerr << "Error: Invalid direction for canExplore check.\n";
+        exit(1);
+    }
+}
+
+bool MazeExplorer2::tryMove(const std::vector<bool> &walls)
+{
+    for (int dir = TURN_RIGHT; dir <= TURN_LEFT; ++dir)
+    {
+        if (!walls[dir])
+        {
+            if (!canExplore((Direction_E)dir))
+            {
+                std::cout << "Explored all directions at (" << robotPos_.x << ", " << robotPos_.y << ").\n";
+                if (!intersections_.empty())
+                {
+                    backtrack(intersections_.back());
+                }
+                std::cout << "Continuing exploration...\n";
+                return false;
+            }
+            turn((Direction_E)dir);
+            return true;
+        }
+    }
+    return true;
+}
+
+void MazeExplorer2::backtrack(Cell_E target_point)
+{
+    std::cout << "Backtracking...\n";
+    while (robotPos_.x != target_point.x || robotPos_.y != target_point.y)
     {
         path_.pop_back();
         turnTowards(path_.back());
         moveForward();
         updatePosition();
     }
+    intersections_.pop_back();
+    std::cout << "Backtracked to (" << robotPos_.x << ", " << robotPos_.y << ").\n";
 }
 
 void MazeExplorer2::explore()
 {
     path_.push_back(robotPos_);
-    std::vector<bool> walls = readWalls();
     while (!path_.empty())
     {
         DEV_Delay_ms(1500); // Delay for debugging purposes
+
+        std::vector<bool> walls = readWalls();
+
         if (ir_sensor_.isGoalDetected())
         {
             std::cout << "Goal detected! Stopping exploration.\n";
             return;
         }
+
+        // Check if the robot is at a dead end
+        if (walls[0] + walls[1] + walls[2] == 3)
+        {
+            std::cout << "Dead end detected at (" << robotPos_.x << ", " << robotPos_.y << ").\n";
+            if (!intersections_.empty())
+            {
+                backtrack(intersections_.back());
+            }
+            std::cout << "Continuing exploration...\n";
+            continue;
+        }
+
+        // move based on wall detection
+        if (!tryMove(walls))
+            continue;
 
         // Check if the robot on an intersection
         if (walls[0] + walls[1] + walls[2] < 2)
@@ -126,27 +207,7 @@ void MazeExplorer2::explore()
             intersections_.push_back(robotPos_);
         }
 
-        // Check if the robot is at a dead end
-        if (walls[0] + walls[1] + walls[2] == 3)
-        {
-            std::cout << "Dead end detected at (" << robotPos_.x << ", " << robotPos_.y << "). Backtracking...\n";
-            backtrack();
-            std::cout << "Backtracked to (" << robotPos_.x << ", " << robotPos_.y << "). Continuing exploration...\n";
-            continue;
-        }
-
-        // move based on wall detection
-        if (!walls[0])
-        {
-            turn(TURN_RIGHT);
-        }
-        else if (!walls[1])
-        {
-        }
-        else if (!walls[2])
-        {
-            turn(TURN_LEFT);
-        }
+        // Move forward
         moveForward();
         updatePosition();
         path_.push_back(robotPos_);

@@ -16,10 +16,10 @@ struct Cell_E
 enum Direction_E
 {
     TURN_NONE = -1,
-    TURN_FORWARD = 0,
-    TURN_RIGHT = 1,
-    TURN_LEFT = 2,
-    TURN_BACKWARD = 3
+    TURN_RIGHT,
+    TURN_FORWARD,
+    TURN_LEFT,
+    TURN_BACKWARD
 };
 
 enum Compass_E
@@ -40,8 +40,10 @@ public:
     void moveForward(uint distance = 1);
     void updatePosition();
     std::vector<bool> readWalls();
-    void backtrack();
+    bool canExplore(Direction_E direction) const;
+    void backtrack(Cell_E target_point);
     std::vector<Cell_E> getPath() const;
+    bool MazeExplorer2::tryMove(const std::vector<bool> &walls);
 
 private:
     IRSensor &ir_sensor_;
