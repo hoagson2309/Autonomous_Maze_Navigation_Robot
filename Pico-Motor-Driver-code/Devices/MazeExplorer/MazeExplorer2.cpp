@@ -7,17 +7,17 @@ void MazeExplorer2::turn(Direction_E dir)
 {
     switch (dir)
     {
-    case RIGHT:
+    case TURN_RIGHT:
         motor_driver_.Car_Run(turnright, 75);
         robotDir_ = (Compass_E)((robotDir_ + 1) % 4);
         std::cout << "Turning right, new direction: " << robotDir_ << "\n";
         break;
-    case LEFT:
+    case TURN_LEFT:
         motor_driver_.Car_Run(turnleft, 75);
         robotDir_ = (Compass_E)((robotDir_ + 3) % 4);
         std::cout << "Turning left, new direction: " << robotDir_ << "\n";
         break;
-    case BACKWARD:
+    case TURN_BACKWARD:
         motor_driver_.Car_Run(turnaround, 75);
         robotDir_ = (Compass_E)((robotDir_ + 2) % 4);
         std::cout << "Turning around, new direction: " << robotDir_ << "\n";
@@ -34,19 +34,19 @@ void MazeExplorer2::turnTowards(Cell_E cell)
 
     if (dx == 1 && dy == 0)
     {
-        turn((Direction_E)((4 - robotDir_ + EAST) % 4));
+        turn((Direction_E)((4 - robotDir_ + FACING_EAST) % 4));
     }
     else if (dx == -1 && dy == 0)
     {
-        turn((Direction_E)((4 - robotDir_ + WEST) % 4));
+        turn((Direction_E)((4 - robotDir_ + FACING_WEST) % 4));
     }
     else if (dx == 0 && dy == 1)
     {
-        turn((Direction_E)((4 - robotDir_ + NORTH) % 4));
+        turn((Direction_E)((4 - robotDir_ + FACING_NORTH) % 4));
     }
     else if (dx == 0 && dy == -1)
     {
-        turn((Direction_E)((4 - robotDir_ + SOUTH) % 4));
+        turn((Direction_E)((4 - robotDir_ + FACING_SOUTH) % 4));
     }
     else
     {
@@ -77,16 +77,16 @@ void MazeExplorer2::updatePosition()
 {
     switch (robotDir_)
     {
-    case NORTH:
+    case FACING_NORTH:
         robotPos_.y -= 1;
         break;
-    case EAST:
+    case FACING_EAST:
         robotPos_.x += 1;
         break;
-    case SOUTH:
+    case FACING_SOUTH:
         robotPos_.y += 1;
         break;
-    case WEST:
+    case FACING_WEST:
         robotPos_.x -= 1;
         break;
     default:
@@ -138,14 +138,14 @@ void MazeExplorer2::explore()
         // move based on wall detection
         if (!walls[0])
         {
-            turn(RIGHT);
+            turn(TURN_RIGHT);
         }
         else if (!walls[1])
         {
         }
         else if (!walls[2])
         {
-            turn(LEFT);
+            turn(TURN_LEFT);
         }
         moveForward();
         updatePosition();

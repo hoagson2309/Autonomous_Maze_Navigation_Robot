@@ -15,19 +15,19 @@ struct Cell_E
 
 enum Direction_E
 {
-    NONE = -1,
-    FORWARD,
-    RIGHT,
-    LEFT,
-    BACKWARD
+    TURN_NONE = -1,
+    TURN_FORWARD = 0,
+    TURN_RIGHT = 1,
+    TURN_LEFT = 2,
+    TURN_BACKWARD = 3
 };
 
 enum Compass_E
 {
-    NORTH,
-    EAST,
-    SOUTH,
-    WEST
+    FACING_NORTH,
+    FACING_EAST,
+    FACING_SOUTH,
+    FACING_WEST
 };
 
 class MazeExplorer2
@@ -48,7 +48,7 @@ private:
     Car_UltraSensors &ultra_sensors_;
     MotorDriver &motor_driver_;
     Cell_E robotPos_ = {0, 0};
-    Compass_E robotDir_ = NORTH;
+    Compass_E robotDir_ = FACING_NORTH;
     std::vector<Cell_E> path_;
     std::vector<Cell_E> intersections_;
 };
