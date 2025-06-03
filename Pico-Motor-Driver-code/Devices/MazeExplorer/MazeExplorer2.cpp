@@ -3,47 +3,50 @@
 MazeExplorer2::MazeExplorer2(IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
     : ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
 
-void MazeExplorer2::turn(Direction dir)
+void MazeExplorer2::turn(Direction_E dir)
 {
     switch (dir)
     {
     case RIGHT:
         motor_driver_.Car_Run(turnright, 75);
-        robotDir_ = (Compass)((robotDir_ + 1) % 4);
+        robotDir_ = (Compass_E)((robotDir_ + 1) % 4);
+        std::cout << "Turning right, new direction: " << robotDir_ << "\n";
         break;
     case LEFT:
         motor_driver_.Car_Run(turnleft, 75);
-        robotDir_ = (Compass)((robotDir_ + 3) % 4);
+        robotDir_ = (Compass_E)((robotDir_ + 3) % 4);
+        std::cout << "Turning left, new direction: " << robotDir_ << "\n";
         break;
     case BACKWARD:
         motor_driver_.Car_Run(turnaround, 75);
-        robotDir_ = (Compass)((robotDir_ + 2) % 4);
+        robotDir_ = (Compass_E)((robotDir_ + 2) % 4);
+        std::cout << "Turning around, new direction: " << robotDir_ << "\n";
         break;
     default:
         break;
     }
 }
 
-void MazeExplorer2::turnTowards(Cell cell)
+void MazeExplorer2::turnTowards(Cell_E cell)
 {
     int dx = cell.x - robotPos_.x;
     int dy = cell.y - robotPos_.y;
 
     if (dx == 1 && dy == 0)
     {
-        turn((Direction)((4 - robotDir_ + EAST) % 4));
+        turn((Direction_E)((4 - robotDir_ + EAST) % 4));
     }
     else if (dx == -1 && dy == 0)
     {
-        turn((Direction)((4 - robotDir_ + WEST) % 4));
+        turn((Direction_E)((4 - robotDir_ + WEST) % 4));
     }
     else if (dx == 0 && dy == 1)
     {
-        turn((Direction)((4 - robotDir_ + NORTH) % 4));
+        turn((Direction_E)((4 - robotDir_ + NORTH) % 4));
     }
     else if (dx == 0 && dy == -1)
     {
-        turn((Direction)((4 - robotDir_ + SOUTH) % 4));
+        turn((Direction_E)((4 - robotDir_ + SOUTH) % 4));
     }
     else
     {
@@ -56,6 +59,7 @@ void MazeExplorer2::moveForward(uint distance)
     motor_driver_.Car_Run(forward, 75);
     DEV_Delay_ms(1000 * distance);
     motor_driver_.Car_Run(brake, 0);
+    std::cout << "Moved forward " << distance << " cell(s).\n";
 }
 
 std::vector<bool> MazeExplorer2::readWalls()
@@ -65,7 +69,7 @@ std::vector<bool> MazeExplorer2::readWalls()
     sensor_data[0] = d.right < 15;
     sensor_data[1] = d.front < 15;
     sensor_data[2] = d.left < 15;
-    // std::cout << "Sensor data: Right: " << sensor_data[0] << ", Front: " << sensor_data[1] << ", Left: " << sensor_data[2] << "\n";
+    std::cout << "Sensor data: Right: " << sensor_data[0] << ", Front: " << sensor_data[1] << ", Left: " << sensor_data[2] << "\n";
     return sensor_data;
 }
 
@@ -89,6 +93,7 @@ void MazeExplorer2::updatePosition()
         std::cerr << "Error: Invalid robot direction.\n";
         break;
     }
+    std::cout << "Updated robot position: (" << robotPos_.x << ", " << robotPos_.y << ")\n";
 }
 
 void MazeExplorer2::backtrack()
@@ -108,6 +113,7 @@ void MazeExplorer2::explore()
     std::vector<bool> walls = readWalls();
     while (!path_.empty())
     {
+        DEV_Delay_ms(1500); // Delay for debugging purposes
         if (ir_sensor_.isGoalDetected())
         {
             std::cout << "Goal detected! Stopping exploration.\n";
@@ -125,6 +131,7 @@ void MazeExplorer2::explore()
         {
             std::cout << "Dead end detected at (" << robotPos_.x << ", " << robotPos_.y << "). Backtracking...\n";
             backtrack();
+            std::cout << "Backtracked to (" << robotPos_.x << ", " << robotPos_.y << "). Continuing exploration...\n";
             continue;
         }
 
@@ -146,4 +153,9 @@ void MazeExplorer2::explore()
         walls = readWalls();
         std::cout << "Path length: " << path_.size() << "\n";
     }
+}
+
+std::vector<Cell_E> MazeExplorer2::getPath() const
+{
+    return path_;
 }
