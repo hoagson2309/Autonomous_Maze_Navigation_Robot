@@ -14,7 +14,7 @@ std::vector<Position> MazeSolver::aStar(Position start, Position goal)
     openSet.push({start, 0, fScore});
 
     const std::vector<Position> directions = {
-        Position{-1, 0}, Position{0, 1}, Position{1, 0}, Position{0, -1}}; // WEST, SOUTH, EAST, NORTH
+        Position{-1, 0, WEST}, Position{0, 1, SOUTH}, Position{1, 0, EAST}, Position{0, -1, NORTH}}; // WEST, SOUTH, EAST, NORTH
 
     const auto &maze = maze_map_->getMaze();
 
@@ -37,7 +37,7 @@ std::vector<Position> MazeSolver::aStar(Position start, Position goal)
             if (maze[current.pos.y][current.pos.x].wall[dir])
                 continue;
 
-            Position neighbor = {nx, ny};
+            Position neighbor = {nx, ny, directions[dir].dir};
             int tentative_gScore = gScore[pos_hash(current.pos)] + 1;
 
             if (!gScore.count(pos_hash(neighbor)) || tentative_gScore < gScore[pos_hash(neighbor)])
