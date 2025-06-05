@@ -21,11 +21,15 @@ storage "\nCar's\nIR Sensors\n" as Car_IR_Sensors #white;line.dashed;line:darkgr
 Rectangle "Raspberry Pi Pico" as Pico
 Rectangle "IR Sensor" as IR
 
-Pico -down-> Car_IR_Sensors: isPathDetected()\nreadVoltage()
-Car_IR_Sensors --> Pico: status / voltage
+Pico -down-> Car_IR_Sensors: readVoltage()\nisPathDetected()\nisGoalDetected()\nisStartLineDetected()
+Car_IR_Sensors --> Pico: float / bool / bool / bool
+
 Car_IR_Sensors --> IR: read ADC pins
 IR -right-> Car_IR_Sensors: float voltage
 ```
+Explanation:
+This diagram illustrates how the Raspberry Pi Pico communicates with the infrared sensor system. The Pico calls four key functions to check sensor voltage and detect track features, receiving corresponding data types in return. The Car_IR_Sensors component manages the analog reading process by interacting with the IR Sensor hardware through ADC pins, abstracting the sensor complexity from the Pico for simplified system interaction.
+
 Figure 1. The Main system context diagram showing how the Raspberry Pi Pico interacts with the IR sensor system.
 
 ## 3. Class Diagram
