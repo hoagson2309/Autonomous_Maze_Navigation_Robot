@@ -26,6 +26,7 @@ Car_IR_Sensors --> Pico: status / voltage
 Car_IR_Sensors --> IR: read ADC pins
 IR -right-> Car_IR_Sensors: float voltage
 ```
+Figure 1. The Main system context diagram showing how the Raspberry Pi Pico interacts with the IR sensor system.
 
 ## 3. Class Diagram
 
@@ -38,6 +39,8 @@ class IRSensor  {
     + isGoalDetected() : bool
     + isStartLineDetected() : bool
 }
+
+Figure 2. The class diagram of the IRSensor module showing internal structure and public methods.
 
 ## 4. Conclusion
 
