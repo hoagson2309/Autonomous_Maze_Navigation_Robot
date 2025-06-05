@@ -34,6 +34,7 @@ Figure 1. The Main system context diagram showing how the Raspberry Pi Pico inte
 
 ## 3. Class Diagram
 
+```plantuml
 class IRSensor  {
     - uint SENSOR_PIN[3]
     + IRSensor(pins: uint[3])
@@ -43,6 +44,7 @@ class IRSensor  {
     + isGoalDetected() : bool
     + isStartLineDetected() : bool
 }
+```
 
 Figure 2. The class diagram of the IRSensor module showing internal structure and public methods.
 
