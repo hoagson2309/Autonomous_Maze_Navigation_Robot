@@ -46,76 +46,6 @@ Direction getNextDirection(const Position &from, const Position &to)
 MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
     : maze_map_(maze_map), ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
 
-std::vector<Position> MazeExplorer::explore()
-{
-    std::stack<Position> stk;
-    Position start = maze_map_.getRobotPosition();
-    stk.push(start);
-
-    while (!stk.empty())
-    {
-        std::cout << "------------------------------------\n";
-
-        if (ir_sensor_.isGoalDetected())
-        {
-            maze_map_.printMaze();
-            return stackToPath(stk);
-        }
-        Position curr = maze_map_.getRobotPosition();
-        auto maze = maze_map_.getMaze();
-        maze[curr.y][curr.x].visited = true;
-        maze_map_.updateWalls();
-        std::cout << "  " << maze[curr.y][curr.x].wall[0] << "\n"  // North
-                  << maze[curr.y][curr.x].wall[3] << "   "         // West
-                  << maze[curr.y][curr.x].wall[1] << "\n"          // East
-                  << "  " << maze[curr.y][curr.x].wall[2] << "\n"; // South
-
-        bool moved = false;
-        int dir_order[4];
-        dir_order[0] = (curr.dir + 1) % 4; // right
-        dir_order[1] = curr.dir;           // straight
-        dir_order[2] = (curr.dir + 3) % 4; // left
-        dir_order[3] = (curr.dir + 2) % 4; // back
-
-        for (int dir : dir_order)
-        {
-            DEV_Delay_ms(500);
-            int dx, dy;
-            directionDelta(dir, dx, dy);
-            int nx = curr.x + dx;
-            int ny = curr.y + dy;
-            std::cout << "Checking direction: " << dir << " (nx: " << nx << ", ny: " << ny << ")\n";
-            if (canMove(dir) && isWithinBounds(nx, ny) && !maze[ny][nx].visited)
-            {
-                std::cout << "Moving to (" << nx << ", " << ny << ") in direction " << dir << "\n";
-                move(dir);
-                Position afterMove = maze_map_.getRobotPosition();
-                std::cout << "Robot actual position after move: (" << afterMove.x << ", " << afterMove.y << ", dir=" << afterMove.dir << ")\n";
-                stk.push({nx, ny, (Direction)dir});
-                moved = true;
-                std::cout << "Moved to (" << nx << ", " << ny << ")." << "\n";
-                std::cout << "Current stack size: " << stk.size() << "\n";
-                break;
-            }
-        }
-        if (!moved)
-        {
-            std::cout << "No valid moves from (" << curr.x << ", " << curr.y << "). Backtrackking...\n";
-            stk.pop();
-            if (!stk.empty())
-            {
-                Position back = stk.top();
-                int backDir = getNextDirection(curr, back);
-                if (backDir != -1)
-                    move(backDir);
-            }
-        }
-    }
-    std::cout << "MazeExplorer::explore() finished: stack empty, returning path.\n";
-
-    return stackToPath(stk);
-}
-
 bool MazeExplorer::canMove(int direction) const
 {
     Position pos = maze_map_.getRobotPosition();
@@ -173,4 +103,73 @@ std::vector<Position> MazeExplorer::stackToPath(const std::stack<Position> &stk)
         temp.pop();
     }
     return path;
+}
+
+std::vector<Position> MazeExplorer::explore()
+{
+    std::stack<Position> stk;
+    Position start = maze_map_.getRobotPosition();
+    stk.push(start);
+
+    while (!stk.empty())
+    {
+        std::cout << "------------------------------------\n";
+
+        if (ir_sensor_.isGoalDetected())
+        {
+            maze_map_.printMaze();
+            return stackToPath(stk);
+        }
+        Position curr = maze_map_.getRobotPosition();
+        auto maze = maze_map_.getMaze();
+        maze[curr.y][curr.x].visited = true;
+        maze_map_.updateWalls();
+        std::cout << "  " << maze[curr.y][curr.x].wall[0] << "\n"  // North
+                  << maze[curr.y][curr.x].wall[3] << "   "         // West
+                  << maze[curr.y][curr.x].wall[1] << "\n"          // East
+                  << "  " << maze[curr.y][curr.x].wall[2] << "\n"; // South
+
+        bool moved = false;
+        int dir_order[4];
+        dir_order[0] = (curr.dir + 1) % 4; // right
+        dir_order[1] = curr.dir;           // straight
+        dir_order[2] = (curr.dir + 3) % 4; // left
+        dir_order[3] = (curr.dir + 2) % 4; // back
+
+        for (int dir : dir_order)
+        {
+            int dx, dy;
+            directionDelta(dir, dx, dy);
+            int nx = curr.x + dx;
+            int ny = curr.y + dy;
+            std::cout << "Checking direction: " << dir << " (nx: " << nx << ", ny: " << ny << ")\n";
+            if (canMove(dir) && isWithinBounds(nx, ny) && !maze[ny][nx].visited)
+            {
+                std::cout << "Moving to (" << nx << ", " << ny << ") in direction " << dir << "\n";
+                move(dir);
+                Position afterMove = maze_map_.getRobotPosition();
+                std::cout << "Robot actual position after move: (" << afterMove.x << ", " << afterMove.y << ", dir=" << afterMove.dir << ")\n";
+                stk.push({nx, ny, (Direction)dir});
+                moved = true;
+                std::cout << "Moved to (" << nx << ", " << ny << ")." << "\n";
+                std::cout << "Current stack size: " << stk.size() << "\n";
+                break;
+            }
+        }
+        if (!moved)
+        {
+            std::cout << "No valid moves from (" << curr.x << ", " << curr.y << "). Backtrackking...\n";
+            stk.pop();
+            if (!stk.empty())
+            {
+                Position back = stk.top();
+                int backDir = getNextDirection(curr, back);
+                if (backDir != -1)
+                    move(backDir);
+            }
+        }
+    }
+    std::cout << "MazeExplorer::explore() finished: stack empty, returning path.\n";
+
+    return stackToPath(stk);
 }
