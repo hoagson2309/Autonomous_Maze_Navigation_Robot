@@ -7,7 +7,6 @@
 #include "MazeMap.h"
 #include "servo.h"
 #include "MazeExplorer.h"
-#include "MazeExplorer2.h"
 #include "PathFollow.h"
 
 const auto avoid_zone = 15.0f;
@@ -27,7 +26,6 @@ int main(void)
     auto l_sensor = USSensor(2, 3);
     auto r_sensor = USSensor(4, 5);
     auto car_sensors = Car_UltraSensors(l_sensor, r_sensor, f_sensor);
-    // distances distance = car_sensors.read_all();
 
     uint infrared_pins[3] = {26, 27, 28};
     auto infrared = IRSensor(infrared_pins);
@@ -44,14 +42,14 @@ int main(void)
     // Wait for start line
     start_time = get_absolute_time();
     std::cout << "Start line detected. Beginning maze exploration..." << std::endl;
-
+    
     // 1. Explore the maze and search for treasure, get path to treasure
-    // MazeExplorer explorer(maze_map, infrared, car_sensors, motor_driver);
-    // std::vector<Position> path_to_treasure = explorer.explore();
+    MazeExplorer explorer(maze_map, infrared, car_sensors, motor_driver);
+    std::vector<Position> path_to_treasure = explorer.explore();
 
-    MazeExplorer2 explorer(infrared, car_sensors, motor_driver);
-    explorer.explore();
-    std::vector<Cell_E> path_to_treasure = explorer.getPath();
+    // MazeExplorer2 explorer(infrared, car_sensors, motor_driver);
+    // explorer.explore();
+    // std::vector<Cell_E> path_to_treasure = explorer.getPath();
 
     end_time = get_absolute_time();
     int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
@@ -62,13 +60,13 @@ int main(void)
 
     // 2. Return to entrance using the path (reverse the path to treasure)
 
-    PathFollow path_follower(maze_map, car_sensors, motor_driver);
-    std::cout << "Returning to entrance..." << std::endl;
-    // path_follower.followPath(path_to_treasure);
-    // needs changes in PathFollow to support Cell_E instead of Position
+    // PathFollow path_follower(maze_map, car_sensors, motor_driver);
+    // std::cout << "Returning to entrance..." << std::endl;
+    // // path_follower.followPath(path_to_treasure);
+    // // needs changes in PathFollow to support Cell_E instead of Position
 
-    std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
-    motor_driver.Car_Run(brake, 0);
+    // std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
+    // motor_driver.Car_Run(brake, 0);
 
     while (1)
     {

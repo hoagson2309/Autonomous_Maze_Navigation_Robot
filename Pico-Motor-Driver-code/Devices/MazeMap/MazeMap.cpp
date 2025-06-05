@@ -32,7 +32,7 @@ void MazeMap::turnRight() {
 
 void MazeMap::moveForward() {   
     motor->Car_Run(forward, speed);      //move forward a fixed amount
-    DEV_Delay_ms(1250); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCKfo
+    DEV_Delay_ms(1100); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
     motor->Car_Run(brake, 0);
 
     // Save old position in case we hit a wall or boundary
@@ -58,15 +58,17 @@ void MazeMap::moveForward() {
     maze[robotPos.y][robotPos.x].visited = true;   //mark new cell as visited
 }
 
+#define wall_detection 40.0f
+
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
     distances d = sensors->read_all();           // reads all 3 sensors
 
     int x = robotPos.x, y = robotPos.y;
 
     // convert relative readings to absolute directions
-    if (d.front < 15) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
-    if (d.left < 15)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
-    if (d.right < 15) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
+    if (d.front < wall_detection) maze[y][x].wall[robotPos.dir] = true;            //if the wall is closer than 10cm, it marks that wall as true in the current cell
+    if (d.left < wall_detection)  maze[y][x].wall[(robotPos.dir + 3) % 4] = true;  // robotPos.dir gives the front, (robotPos.dir + 3) % 4
+    if (d.right < wall_detection) maze[y][x].wall[(robotPos.dir + 1) % 4] = true;  //(robotPos.dir + 1) % 4 = right
 }
 
 void MazeMap::printMaze() {
