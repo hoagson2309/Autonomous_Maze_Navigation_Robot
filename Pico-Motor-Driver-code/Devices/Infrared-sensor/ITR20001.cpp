@@ -1,6 +1,10 @@
 #include "ITR20001.h"
 #include "hardware/adc.h"
 
+IRSensor::IRSensor() {
+    setupSensor();
+}
+
 IRSensor::IRSensor(uint pins[3]) {
     for (int i = 0; i < 3; ++i) {
         SENSOR_PIN[i] = pins[i];
@@ -51,4 +55,22 @@ bool IRSensor::isGoalDetected() {
 bool IRSensor::isStartLineDetected() {
     float v = readVoltage();
     return (v > 0.20f && v < 2.2f);
+}
+
+void IRSensor::test_infrared()
+{
+    while (1)
+    {
+        if(this->isGoalDetected())
+        {
+            std::cout << "GOAL\n";
+        } else if (this->isStartLineDetected())
+        {
+            std::cout<< "WHITE LINE\n";
+        } else if (this->isPathDetected())
+        {
+            std::cout << "PATH\n";
+        }
+    }
+    
 }

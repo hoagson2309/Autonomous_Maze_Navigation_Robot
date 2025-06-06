@@ -56,7 +56,7 @@ std::vector<Position> MazeExplorer::explore()
     {
         std::cout << "------------------------------------\n";
 
-        if (ir_sensor_.isGoalDetected())
+        if (ir_sensor_.isGoalDetected() || ir_sensor_.isStartLineDetected())
         {
             maze_map_.printMaze();
             return stackToPath(stk);
@@ -153,8 +153,8 @@ void MazeExplorer::move(int direction)
         maze_map_.moveForward();
         maze_map_.updateWalls();
 
-        distances d = ultra_sensors_.read_all();
-        motor_driver_.center_the_car(d.left, d.right);
+        // distances d = ultra_sensors_.read_all();
+        // motor_driver_.center_the_car(d.left, d.right);
     }
 }
 

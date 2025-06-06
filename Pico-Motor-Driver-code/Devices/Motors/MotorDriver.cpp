@@ -119,11 +119,15 @@ void MotorDriver::center_the_car(float l, float r)
 {
     if (l<center_threshold && r>center_threshold)
     {
-        Car_Run(lateralright, 75);
-        DEV_Delay_ms(500);
+        Car_Run(turnright,30);
+        Car_Run(lateralright, 100);
+        DEV_Delay_ms(100);
+        Car_Run(brake, 75);
     } else if (r<center_threshold && l>center_threshold)
     {
-        Car_Run(lateralleft, 75);
-        DEV_Delay_ms(500);
+        Car_Run(turnleft,30);
+        Car_Run(lateralleft, 100);
+        DEV_Delay_ms(100);
+        Car_Run(brake, 75);
     }
 }

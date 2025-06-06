@@ -32,7 +32,7 @@ void MazeMap::turnRight() {
 
 void MazeMap::moveForward() {   
     motor->Car_Run(forward, speed);      //move forward a fixed amount
-    DEV_Delay_ms(1100); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
+    DEV_Delay_ms(1200); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
     motor->Car_Run(brake, 0);
 
     // Save old position in case we hit a wall or boundary
