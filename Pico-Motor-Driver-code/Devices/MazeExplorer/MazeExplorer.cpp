@@ -140,7 +140,7 @@ void MazeExplorer::turnToDirection(int direction)
         else if (diff == 3)
             maze_map_.turnLeft();
         else
-            maze_map_.turnRight(), maze_map_.turnRight();
+            maze_map_.turnBack();
         pos = maze_map_.getRobotPosition();
     }
 }

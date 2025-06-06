@@ -15,7 +15,7 @@ const auto speed = 75;
 int main(void)
 {
     stdio_init_all();
-    DEV_Delay_ms(1000);
+    DEV_Delay_ms(3000);
     if (DEV_Module_Init() != 0)
     {
         return 1;

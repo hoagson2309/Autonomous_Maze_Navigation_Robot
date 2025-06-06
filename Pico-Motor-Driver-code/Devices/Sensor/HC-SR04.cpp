@@ -61,3 +61,8 @@ distances Car_UltraSensors::read_all()
     return measurements;
 }
 
+wall Car_UltraSensors::read_wall(distances m)
+{
+    wall Walls = {m.left<wall_detect, m.right<wall_detect, m.front<wall_detect};
+    return Walls;
+}

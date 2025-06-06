@@ -36,6 +36,7 @@ public:
     void initMaze();
     void turnLeft();
     void turnRight();
+    void turnBack();
     void moveForward();
     void updateWalls();
     void printMaze();

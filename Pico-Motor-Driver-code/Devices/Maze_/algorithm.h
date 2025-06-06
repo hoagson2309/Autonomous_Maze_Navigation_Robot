@@ -12,6 +12,7 @@ enum State {
 }
 
 struct Intersection {
+    uint pos[2];
     uint N{0},
     uint w{0},
     uint S{0},

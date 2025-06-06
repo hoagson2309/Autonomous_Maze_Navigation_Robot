@@ -9,7 +9,16 @@ struct distances
     float left;
     float right;
     float front;
-}; // < 25cm = wall
+};
+
+#define wall_detect 20.0f
+
+struct wall
+{
+    bool left;
+    bool right;
+    bool front;
+}; // < 20cm = wall
 
 class USSensor
 {
@@ -31,6 +40,8 @@ class Car_UltraSensors
 public:
     Car_UltraSensors(USSensor left, USSensor right, USSensor front);
     distances read_all();
+    wall read_wall();
+
 };
 
 #endif

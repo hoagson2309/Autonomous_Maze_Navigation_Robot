@@ -30,14 +30,16 @@ void MazeMap::turnRight() {
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
 
+void MazeMap::turnBack() {  //too stupid to write all the movements
+    motor->Car_Run(turnaround, speed);         
+    motor->Car_Run(brake, 0);
+    robotPos.dir = (Direction)((robotPos.dir + 2) % 4);
+}
+
 void MazeMap::moveForward() {   
     motor->Car_Run(forward, speed);      //move forward a fixed amount
-    DEV_Delay_ms(1200); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
+    DEV_Delay_ms(1150); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
     motor->Car_Run(brake, 0);
-
-    // Save old position in case we hit a wall or boundary
-    int prevX = robotPos.x;
-    int prevY = robotPos.y;
 
     // update position (x, y) based on direction
     switch(robotPos.dir) {
@@ -46,19 +48,10 @@ void MazeMap::moveForward() {
         case SOUTH: robotPos.y--; break;    //move down
         case WEST:  robotPos.x--; break;    //move left
     }
-
-    // Check bounds
-    if (robotPos.x < 0 || robotPos.x >= MAZE_SIZE || robotPos.y < 0 || robotPos.y >= MAZE_SIZE) {
-        robotPos.x = prevX;
-        robotPos.y = prevY;
-        printf("Move blocked: Out of bounds!\n");
-        return;
-    }
-
     maze[robotPos.y][robotPos.x].visited = true;   //mark new cell as visited
 }
 
-#define wall_detection 40.0f
+#define wall_detection 20.0f
 
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
     distances d = sensors->read_all();           // reads all 3 sensors
