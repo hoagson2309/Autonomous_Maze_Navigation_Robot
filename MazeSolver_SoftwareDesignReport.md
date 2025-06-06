@@ -1,10 +1,3 @@
-
----
-title: Maze Solver - Software Design Report
-author: Edvinas
-date: May 2025
----
-
 # Software Design Report – Maze Solver
 
 ## 1. Introduction
@@ -83,17 +76,6 @@ MazeSolver --> Node
 <figcaption>Figure 2. Class diagram of MazeSolver and its dependencies.</figcaption>
 </center>
 
-## 4. Implementation Summary
-
-- **MazeSolver::aStar(...)** is the public method implementing the A* algorithm.
-- It utilizes:
-  - A priority queue of `Node` structs for efficient frontier selection.
-  - A heuristic function based on Manhattan distance.
-  - A `cameFrom` map to reconstruct the path once the goal is reached.
-- The class depends on:
-  - `MazeMap::getMaze()` for checking wall constraints.
-  - Internal utility methods (`pos_hash`, `heuristic`, `reconstructPath`) for efficient algorithm execution.
-
-## 5. Conclusion
+## 4. Conclusion
 
 This report outlines the architectural and class design of the Maze Solver using UML diagrams created in PlantUML. Following the methodology in the tutorial ensures the design is structured and clearly documented, promoting maintainability and scalability.
