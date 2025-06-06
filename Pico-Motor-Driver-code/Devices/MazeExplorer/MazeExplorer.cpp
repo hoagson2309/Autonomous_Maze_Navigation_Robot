@@ -115,7 +115,7 @@ std::vector<Position> MazeExplorer::explore()
     {
         std::cout << "------------------------------------\n";
 
-        if (ir_sensor_.isGoalDetected())
+        if (ir_sensor_.isGoalDetected() || ir_sensor_.isStartLineDetected())
         {
             maze_map_.printMaze();
             return stackToPath(stk);

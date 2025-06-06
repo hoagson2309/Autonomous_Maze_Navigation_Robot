@@ -29,7 +29,7 @@ int main(void)
 
     uint infrared_pins[3] = {26, 27, 28};
     auto infrared = IRSensor(infrared_pins);
-
+    
     // Motors
     auto motor_driver = MotorDriver();
 
@@ -50,12 +50,12 @@ int main(void)
     // MazeExplorer2 explorer(infrared, car_sensors, motor_driver);
     // explorer.explore();
     // std::vector<Cell_E> path_to_treasure = explorer.getPath();
-
+    std::cout << "Gold coin detected — timer calculating...\n";
     end_time = get_absolute_time();
     int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
 
     std::cout << "Gold coin detected — timer stopped\n";
-    std::cout << "Time taken from start to treasure: " << time_ms << " ms\n";
+    std::cout << "Time taken from start to treasure: " << time_ms << " ms (" << time_ms/1000.0f << " s)\n" ;
     std::cout << "Treasure found! Maze mapped." << std::endl;
 
     // 2. Return to entrance using the path (reverse the path to treasure)
