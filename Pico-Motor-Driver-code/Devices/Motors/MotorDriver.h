@@ -41,6 +41,8 @@
 #define turn_90deg 570
 #define turn_180deg (turn_90deg*2)
 
+#define speed 75;
+
 typedef enum
 {   
     FORWARD = 0,
