@@ -54,6 +54,7 @@ void MAZE::solve()
     distances measure;
     wall walls;
     bool same_intersection = false;
+    Intersection last_inter;
     while (!infrared.isGoalDetected())
     {
         measure = sensors_.read_all();
@@ -61,52 +62,77 @@ void MAZE::solve()
         if (walls.front + walls.left + walls.right < 2)
         {
             if(!same_intersection){
-                Intersection last_inter = add_intersection();
-            }
-
-            same_intersection = false;
-            switch (false)
-            {
-            case walls.left:
-                move_(Left); // change Dir facing and turn the car
-                switch (facing)
+                last_inter = add_intersection();
+                switch (false)
                 {
-                case N:
+                case walls.left:
+                    move_(Left); // change Dir facing and turn the car
+                    switch (facing_)
+                    {
+                    case N:
+                        last_inter.N++;
+                        break;
+                    case W:
+                        last_inter.W++;
+                        break;
+                    case S:
+                        last_inter.S++;
+                        break;
+                    case E:
+                        last_inter.E++;
+                        break;
+                    }
+                    break;
+                case walls.front:
+
+                    break;
+                case walls.right:
+                    MAZE.move_(Right);
+                    switch (facing_)
+                    {
+                    case N:
+                        last_inter.w++;
+                        break;
+                    case W:
+                        last_inter.S++;
+                        break;
+                    case S:
+                        last_inter.E++;
+                        break;
+                    case E:
+                        last_inter.N++;
+                        break;
+                    }
+                    break;
+                }
+            }
+            else // come back from dead end, continue old intersection
+            {
+                switch (0)
+                {
+                case last_inter.N:
+                    turn_dir(N);
                     last_inter.N++;
                     break;
-                case W:
+                case last_inter.W:
+                    turn_dir(W);
                     last_inter.W++;
                     break;
-                case S:
+                case last_inter.S:
+                    turn_dir(S);
                     last_inter.S++;
                     break;
-                case E:
+                case last_inter.E:
+                    turn_dir(E);
                     last_inter.E++;
                     break;
-                }
-                break;
-            case walls.front:
-
-                break;
-            case walls.right:
-                MAZE.move_(Right);
-                switch (facing)
-                {
-                case N:
-                    last_inter.w++;
-                    break;
-                case W:
-                    last_inter.S++;
-                    break;
-                case S:
-                    last_inter.E++;
-                    break;
-                case E:
-                    last_inter.N++;
+                
+                default:
                     break;
                 }
-                break;
             }
+            same_intersection = false;
+            
         }
         if (!walls.front)
         {
@@ -122,16 +148,18 @@ void MAZE::solve()
         }
         else
         {
-            backtracing();
+            backtracing(measure, walls);
             same_intersection = true;
         }
     } // while loop
 }
 
-void MAZE::backtracing()
+void MAZE::backtracing(distances measure_, wall walls_)
 {
     move_(Back);
     while(walls.front + walls.left + walls.right == 2) {
+        measure = sensors_.read_all();
+        walls = sensors_.read_wall(measure);
         if (!walls.front)
         {
             move_(Front);
@@ -161,7 +189,7 @@ void MAZE::move_(Move move, time_t time = 1s)
             end_time = get_absolute_time();
         }
         car_.Car_Run(brake, speed);
-        facing = (facing + 1) % 4;
+        facing_ = (facing_ + 1) % 4;
         break;
     case Front:
         car_.Car_Run(forward, speed);
@@ -173,12 +201,12 @@ void MAZE::move_(Move move, time_t time = 1s)
             end_time = get_absolute_time();
         }
         car_.Car_Run(brake, speed);
-        facing = (facing + 3) % 4;
+        facing_ = (facing_ + 3) % 4;
         break;
     case Back:
         car_.Car_Run(turnaround, speed);
         car_.Car_Run(brake, speed);
-        facing = (facing + 2) % 4;
+        facing_ = (facing_ + 2) % 4;
         break;
     default:
         break;

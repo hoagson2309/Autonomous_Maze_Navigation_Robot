@@ -34,7 +34,7 @@ public:
     MAZE();
     Intersection& add_intersection(wall wall_);
     void solve();
-    void backtracing()
+    void backtracing(distances measure_, wall walls_);
     void escape();
     void move_(Move move,time_t time);
     void turn_dir(Dir direction);
