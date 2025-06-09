@@ -16,8 +16,6 @@ void MazeMap::initMaze() {                                //initialize the maze
     }
 }
 
-const auto speed = 75;
-
 void MazeMap::turnLeft() {
     motor->Car_Run(turnleft, speed);         //command robot to turn 90 degree left
     motor->Car_Run(brake, 0);

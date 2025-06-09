@@ -10,7 +10,6 @@
 #include "PathFollow.h"
 
 const auto avoid_zone = 15.0f;
-const auto speed = 75;
 
 int main(void)
 {

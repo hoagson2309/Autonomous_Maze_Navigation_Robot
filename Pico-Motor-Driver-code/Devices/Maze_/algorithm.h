@@ -29,7 +29,7 @@ class MAZE
 {
 public:
     MAZE();
-    Intersection& add_intersection(wall wall_,Intersection last_inter);
+    Intersection& add_intersection(wall wall_,Intersection& last_inter);
     void solve();
     void backtracing(distances measure_, wall walls_);
     void escape();

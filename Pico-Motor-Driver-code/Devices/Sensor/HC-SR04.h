@@ -15,9 +15,9 @@ struct distances
 
 struct wall
 {
-    bool left;
-    bool right;
-    bool front;
+    bool left{1};
+    bool right{1};
+    bool front{1};
 }; // < 20cm = wall
 
 class USSensor
@@ -40,7 +40,7 @@ class Car_UltraSensors
 public:
     Car_UltraSensors(USSensor left, USSensor right, USSensor front);
     distances read_all();
-    wall read_wall();
+    wall read_wall(distances m);
 
 };
 

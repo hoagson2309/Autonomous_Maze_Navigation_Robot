@@ -31,19 +31,19 @@ void MotorDriver::Motors_Init(void)
     PCA9685_SetPWMFreq(50);
 }
 
-void MotorDriver::Motor_Run(UBYTE motor, DIR dir, UWORD speed)
+void MotorDriver::Motor_Run(UBYTE motor, DIR dir, UWORD speed_)
 {
-    PCA9685_SetPwmDutyCycle(MotorPin[motor][0], speed);
+    PCA9685_SetPwmDutyCycle(MotorPin[motor][0], speed_);
     PCA9685_SetLevel(MotorPin[motor][1], MotorDir[dir][0]);
     PCA9685_SetLevel(MotorPin[motor][2], MotorDir[dir][1]);
 }
 
-void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed)
+void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
 {
-    if (speed > 100) {
-        speed = 100;
-    } else if (speed <= 0) {
-        speed = 0;
+    if (speed_ > 100) {
+        speed_ = 100;
+    } else if (speed_ <= 0) {
+        speed_ = 0;
     }
 
     switch(dir)

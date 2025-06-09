@@ -41,7 +41,7 @@
 #define turn_90deg 570
 #define turn_180deg (turn_90deg*2)
 
-#define speed 75;
+#define speed 75
 
 typedef enum
 {   
@@ -71,8 +71,8 @@ class MotorDriver
     public:
     MotorDriver();
     void Motors_Init(void);
-    void Motor_Run(UBYTE motor, DIR dir, UWORD speed);
-    void Car_Run(CAR_DIR dir, UWORD speed);
+    void Motor_Run(UBYTE motor, DIR dir, UWORD speed_);
+    void Car_Run(CAR_DIR dir, UWORD speed_);
     void center_the_car(float l, float r);
 };
 

@@ -56,13 +56,13 @@ Intersection& MAZE::add_intersection(wall wall_, Intersection& last_inter)
             break;
         }
 
-        intersection.push_back(new_inter);
-        return intersection.back();
+        intersections.push_back(new_inter);
+        return intersections.back();
     }
     else
     {
-        intersection.pop_back();
-        return intersection.back();
+        intersections.pop_back();
+        return intersections.back();
     }
 
 }
@@ -78,6 +78,7 @@ void MAZE::solve()
     {
         measure = sensors_.read_all();
         walls = sensors_.read_wall(measure);
+        moved = false;
         if (walls.front + walls.left + walls.right < 2) // find a intersection
         {
             if (!same_intersection)
@@ -89,7 +90,7 @@ void MAZE::solve()
             {
                 if (last_inter.dir[i] == 0)
                 {
-                    turn_dir(i);
+                    turn_dir(static_cast<Dir>(i));;
                     last_inter.dir[i]++;
                     moved = true;
                     break;
@@ -98,17 +99,22 @@ void MAZE::solve()
             if (!moved) // dead-end intersection, go back to preveous intersection
             {
                 for (int i = 0; i < 4; i++)
-            {
-                if (last_inter.dir[i] == 1)
                 {
-                    turn_dir(i);
-                    last_inter.dir[i]++;
-                    moved = true;
-                    break;
+                    if (last_inter.dir[i] == 1)
+                    {
+                        turn_dir(static_cast<Dir>(i));;
+                        move_(Back);
+                        backtracing();
+                        last_inter.dir[facing_]++;
+                        same_intersection = true;
+                        moved = true;
+                        break;
+                    }
                 }
+            }else 
+            {
+                same_intersection = false;
             }
-            }
-            same_intersection = false;
         }
         else if (!walls.front)
         {
@@ -125,23 +131,7 @@ void MAZE::solve()
         else
         {
             backtracing(measure, walls);
-            switch (facing_)
-            {
-            case N:
-                last_inter.S++;
-                break;
-            case W:
-                last_inter.E++;
-                break;
-            case S:
-                last_inter.N++;
-                break;
-            case E:
-                last_inter.W++;
-                break;
-            default:
-                break;
-            }
+            last_inter.dir[facing_]++;
             same_intersection = true;
         }
     } // while loop
@@ -228,4 +218,36 @@ void Maze::turn_dir(Dir direction)
 
 void MAZE::escape()
 {
+    wall wall_;
+    int index = intersections.size() - 1;
+    while (!infrared.isStartLineDetected())
+    {
+        wall_ = sensors_.read_wall(sensors.read_all());
+        if (index >= 0)
+            Intersection& last_inter = intersections[index];
+        if (wall_.front + wall_.left + wall_.right < 2) // find a intersection
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (last_inter.dir[i] == 1)
+                {
+                    turn_dir(static_cast<Dir>(i));;
+                    index --;
+                    break;
+                }
+            }
+        }
+        else if (!wall_.front)
+        {
+            move_(Front);
+        }
+        else if (!wall_.right)
+        {
+            move_(Right);
+        }
+        else if (!wall_.left)
+        {
+            move_(Left);
+        }
+    }
 }
