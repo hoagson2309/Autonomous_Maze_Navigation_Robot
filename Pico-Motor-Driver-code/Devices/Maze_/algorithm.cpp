@@ -2,50 +2,66 @@
 
 MAZE::MAZE() : sensors_(USSensor(2, 3), USSensor(4, 5), USSensor(0, 1)) {}
 
-Intersection& MAZE::add_intersection(wall wall_)
+Intersection& MAZE::add_intersection(wall wall_, Intersection& last_inter)
 {
-    Intersection new_inter;
-    switch (facing_)
+    bool deadend_inter = true;
+    for (int i = 0; i < 4; i++)
     {
-    case N:
-        new_inter.S++;
-        if(wall_.front)
-            new_inter.N = -1;
-        if(wall_.left)
-            new_inter.E = -1;
-        if(wall_.right)
-            new_inter.w = -1;
-        break;
-    case W:
-        new_inter.E++;
-        if(wall_.front)
-            new_inter.W = -1;
-        if(wall_.left)
-            new_inter.N = -1;
-        if(wall_.right)
-            new_inter.S = -1;
-        break;
-    case S:
-        new_inter.N++;
-        if(wall_.front)
-            new_inter.S = -1;
-        if(wall_.left)
-            new_inter.W = -1;
-        if(wall_.right)
-            new_inter.E = -1;
-        break;
-    case E:
-        new_inter.W++;
-        if(wall_.front)
-            new_inter.E = -1;
-        if(wall_.left)
-            new_inter.S = -1;
-        if(wall_.right)
-            new_inter.W = -1;
-        break;
+        if (last_inter.dir[i] == 0 || last_inter.dir[i] == 1)
+        {
+            deadend_inter = false;
+        }
     }
-    
-    intersection.push_back(new_inter);
+
+    if (!deadend_inter)
+    {
+        Intersection new_inter;
+        switch (facing_)
+        {
+        case N:
+            new_inter.dir[2]++;
+            if (wall_.front)
+                new_inter.dir[0] = -1;
+            if (wall_.left)
+                new_inter.dir[3] = -1;
+            if (wall_.right)
+                new_inter.dir[1] = -1;
+            break;
+        case W:
+            new_inter.dir[3]++;
+            if (wall_.front)
+                new_inter.dir[1] = -1;
+            if (wall_.left)
+                new_inter.dir[0] = -1;
+            if (wall_.right)
+                new_inter.dir[2] = -1;
+            break;
+        case S:
+            new_inter.dir[0]++;
+            if (wall_.front)
+                new_inter.dir[2] = -1;
+            if (wall_.left)
+                new_inter.dir[1] = -1;
+            if (wall_.right)
+                new_inter.dir[3] = -1;
+            break;
+        case E:
+            new_inter.dir[1]++;
+            if (wall_.front)
+                new_inter.dir[3] = -1;
+            if (wall_.left)
+                new_inter.dir[2] = -1;
+            if (wall_.right)
+                new_inter.dir[0] = -1;
+            break;
+        }
+
+        intersection.push_back(new_inter);
+    }
+    else
+    {
+        intersection.pop_back();
+    }
     return intersection.back();
 }
 
@@ -54,87 +70,30 @@ void MAZE::solve()
     distances measure;
     wall walls;
     bool same_intersection = false;
-    Intersection last_inter;
+    Intersection& last_inter;
     while (!infrared.isGoalDetected())
     {
         measure = sensors_.read_all();
         walls = sensors_.read_wall(measure);
-        if (walls.front + walls.left + walls.right < 2)
+        if (walls.front + walls.left + walls.right < 2) // find a intersection
         {
-            if(!same_intersection){
-                last_inter = add_intersection();
-                switch (false)
-                {
-                case walls.left:
-                    move_(Left); // change Dir facing and turn the car
-                    switch (facing_)
-                    {
-                    case N:
-                        last_inter.N++;
-                        break;
-                    case W:
-                        last_inter.W++;
-                        break;
-                    case S:
-                        last_inter.S++;
-                        break;
-                    case E:
-                        last_inter.E++;
-                        break;
-                    }
-                    break;
-                case walls.front:
-
-                    break;
-                case walls.right:
-                    MAZE.move_(Right);
-                    switch (facing_)
-                    {
-                    case N:
-                        last_inter.w++;
-                        break;
-                    case W:
-                        last_inter.S++;
-                        break;
-                    case S:
-                        last_inter.E++;
-                        break;
-                    case E:
-                        last_inter.N++;
-                        break;
-                    }
-                    break;
-                }
-            }
-            else // come back from dead end, continue old intersection
+            if (!same_intersection)
             {
-                switch (0)
+                last_inter = add_intersection(walls, last_inter);
+            }
+
+            for (int i = 0; i < 4; i++)
+            {
+                if (last_inter.dir[i] == 0)
                 {
-                case last_inter.N:
-                    turn_dir(N);
-                    last_inter.N++;
-                    break;
-                case last_inter.W:
-                    turn_dir(W);
-                    last_inter.W++;
-                    break;
-                case last_inter.S:
-                    turn_dir(S);
-                    last_inter.S++;
-                    break;
-                case last_inter.E:
-                    turn_dir(E);
-                    last_inter.E++;
-                    break;
-                
-                default:
+                    turn_dir(i);
+                    last_inter.dir[i]++;
                     break;
                 }
             }
             same_intersection = false;
-            
         }
-        if (!walls.front)
+        else if (!walls.front)
         {
             move_(Front);
         }
@@ -149,6 +108,23 @@ void MAZE::solve()
         else
         {
             backtracing(measure, walls);
+            switch (facing_)
+            {
+            case N:
+                last_inter.S++;
+                break;
+            case W:
+                last_inter.E++;
+                break;
+            case S:
+                last_inter.N++;
+                break;
+            case E:
+                last_inter.W++;
+                break;
+            default:
+                break;
+            }
             same_intersection = true;
         }
     } // while loop
@@ -157,7 +133,8 @@ void MAZE::solve()
 void MAZE::backtracing(distances measure_, wall walls_)
 {
     move_(Back);
-    while(walls.front + walls.left + walls.right == 2) {
+    while (walls.front + walls.left + walls.right == 2)
+    {
         measure = sensors_.read_all();
         walls = sensors_.read_wall(measure);
         if (!walls.front)
@@ -193,6 +170,7 @@ void MAZE::move_(Move move, time_t time = 1s)
         break;
     case Front:
         car_.Car_Run(forward, speed);
+        break;
     case Right:
         car_.Car_Run(turnright, speed);
         while ((absolute_time_diff_us(start_time, end_time) / 1000000) < time)

@@ -22,17 +22,14 @@ path (1)
 dead end (2)
 */
 struct Intersection {
-    int N{0};
-    int w{0};
-    int S{0};
-    int E{0};`
+    int dir[4]{0};
 };
 
 class MAZE
 {
 public:
     MAZE();
-    Intersection& add_intersection(wall wall_);
+    Intersection& add_intersection(wall wall_,Intersection last_inter);
     void solve();
     void backtracing(distances measure_, wall walls_);
     void escape();
