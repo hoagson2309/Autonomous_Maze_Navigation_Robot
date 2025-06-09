@@ -81,6 +81,7 @@ void MAZE::solve()
         moved = false;
         if (walls.front + walls.left + walls.right < 2) // find a intersection
         {
+            car_.center_the_car(measure.left, measure.right);
             if (!same_intersection)
             {
                 last_inter = add_intersection(walls, last_inter);
@@ -134,6 +135,7 @@ void MAZE::solve()
             last_inter.dir[facing_]++;
             same_intersection = true;
         }
+        DEV_Delay_ms(10)
     } // while loop
 }
 
@@ -212,7 +214,9 @@ void Maze::turn_dir(Dir direction)
     case 1:
         move_(Right);
         break;
-        // case 0: break;
+    case 0: 
+        move_(Front);
+        break;
     }
 }
 
