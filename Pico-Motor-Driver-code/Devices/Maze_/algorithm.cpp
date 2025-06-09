@@ -57,12 +57,14 @@ Intersection& MAZE::add_intersection(wall wall_, Intersection& last_inter)
         }
 
         intersection.push_back(new_inter);
+        return intersection.back();
     }
     else
     {
         intersection.pop_back();
+        return intersection.back();
     }
-    return intersection.back();
+
 }
 
 void MAZE::solve()
@@ -70,6 +72,7 @@ void MAZE::solve()
     distances measure;
     wall walls;
     bool same_intersection = false;
+    bool moved = false;
     Intersection& last_inter;
     while (!infrared.isGoalDetected())
     {
@@ -88,8 +91,22 @@ void MAZE::solve()
                 {
                     turn_dir(i);
                     last_inter.dir[i]++;
+                    moved = true;
                     break;
                 }
+            }
+            if (!moved) // dead-end intersection, go back to preveous intersection
+            {
+                for (int i = 0; i < 4; i++)
+            {
+                if (last_inter.dir[i] == 1)
+                {
+                    turn_dir(i);
+                    last_inter.dir[i]++;
+                    moved = true;
+                    break;
+                }
+            }
             }
             same_intersection = false;
         }
