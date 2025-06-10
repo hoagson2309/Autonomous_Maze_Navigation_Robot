@@ -30,7 +30,7 @@ void PathFollow::turnToDirection(int direction)
         else if (diff == 3)
             maze_map_.turnLeft();
         else
-            maze_map_.turnRight(), maze_map_.turnRight();
+            maze_map_.turnBack();
         pos = maze_map_.getRobotPosition();
     }
 }
@@ -50,21 +50,7 @@ bool PathFollow::moveToNext(const Position &next)
     {
         return false;
     }
-    if (!isPathClear())
-    {
-        return false;
-    }
-
-    distances d = sensors_.read_all();
-    motor_driver_.center_the_car(d.left, d.right);
 
     maze_map_.moveForward();
     return true;
-}
-
-bool PathFollow::isPathClear() const
-{
-    const float OBSTACLE_DISTANCE_CM = 15.0f;
-    float distance = sensors_.read_all().front;
-    return distance > OBSTACLE_DISTANCE_CM;
 }

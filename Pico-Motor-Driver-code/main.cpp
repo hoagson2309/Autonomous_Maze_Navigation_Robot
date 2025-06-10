@@ -46,26 +46,22 @@ int main(void)
     MazeExplorer explorer(maze_map, infrared, car_sensors, motor_driver);
     std::vector<Position> path_to_treasure = explorer.explore();
 
-    // MazeExplorer2 explorer(infrared, car_sensors, motor_driver);
-    // explorer.explore();
-    // std::vector<Cell_E> path_to_treasure = explorer.getPath();
-    std::cout << "Gold coin detected — timer calculating...\n";
+    std::cout << "Gold coin detected — timer calculating...";
     end_time = get_absolute_time();
     int64_t time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
 
-    std::cout << "Gold coin detected — timer stopped\n";
+    std::cout << "timer stopped\n";
     std::cout << "Time taken from start to treasure: " << time_ms << " ms (" << time_ms/1000.0f << " s)\n" ;
     std::cout << "Treasure found! Maze mapped." << std::endl;
 
     // 2. Return to entrance using the path (reverse the path to treasure)
 
-    // PathFollow path_follower(maze_map, car_sensors, motor_driver);
-    // std::cout << "Returning to entrance..." << std::endl;
-    // // path_follower.followPath(path_to_treasure);
-    // // needs changes in PathFollow to support Cell_E instead of Position
+    PathFollow path_follower(maze_map, car_sensors, motor_driver);
+    std::cout << "Returning to entrance..." << std::endl;
+    path_follower.followPath(path_to_treasure);
 
-    // std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
-    // motor_driver.Car_Run(brake, 0);
+    std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
+    motor_driver.Car_Run(brake, 0);
 
     while (1)
     {

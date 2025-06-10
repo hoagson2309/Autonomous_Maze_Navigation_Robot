@@ -4,7 +4,6 @@
 #include <vector>
 #include "../MazeMap/MazeMap.h"
 #include "../MazeExplorer/MazeExplorer.h"
-#include "../Sensor/HC-SR04.h"
 #include "../Motors/MotorDriver.h"
 
 class PathFollow
@@ -21,7 +20,6 @@ private:
     MotorDriver &motor_driver_;
 
     bool moveToNext(const Position &next);
-    bool isPathClear() const;
 };
 
 #endif
