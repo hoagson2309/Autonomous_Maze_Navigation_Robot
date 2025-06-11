@@ -49,6 +49,18 @@ class Position {
     + Direction dir
 }
 
+enum Direction {
+    NORTH
+    EAST
+    SOUTH
+    WEST
+}
+
+class Cell {
+    + bool wall[4]
+    + bool visited
+}
+
 class MazeMap {
     + getRobotPosition() : Position
     + getMaze() : vector<vector<Cell>>
@@ -83,6 +95,9 @@ class PathFollow {
 PathFollow --> MazeMap
 PathFollow --> Car_UltraSensors
 PathFollow --> MotorDriver
+MazeMap --> Position
+MazeMap --> Cell
+MazeMap --> Direction
 ```
 
 <figcaption>Figure 2. Class diagram of PathFollow and its dependencies.</figcaption>

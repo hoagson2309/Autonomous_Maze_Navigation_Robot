@@ -16,7 +16,7 @@ The system consists of a Maze Solver algorithm core and interacts with a Maze Ma
 skinparam defaultTextAlignment center
 scale 250 height
 
-storage "Maze Solver\n(Core System)" as Core #white;line.dashed;line:darkgrey;
+storage "\nMaze Solver\n" as Core #white;line.dashed;line:darkgrey;
 
 Rectangle "Maze Map" as Maze
 Rectangle "Start Position" as Start
@@ -25,8 +25,8 @@ Rectangle "Path (List<Position>)" as Path
 
 Start --> Core : Position (x, y)
 Goal --> Core : Position (x, y)
-Core --> Maze : getMaze()
-Maze --> Core : grid with walls
+Core -left-> Maze : getMaze()
+Maze -right-> Core : grid with walls
 
 Core --> Path : std::vector<Position>
 ```

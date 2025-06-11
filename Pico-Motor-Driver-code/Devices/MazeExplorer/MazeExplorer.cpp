@@ -83,8 +83,8 @@ void MazeExplorer::move(int direction)
         maze_map_.moveForward();
         maze_map_.updateWalls();
 
-        // distances d = ultra_sensors_.read_all();
-        // motor_driver_.center_the_car(d.left, d.right);
+        distances d = ultra_sensors_.read_all();
+        motor_driver_.center_the_car(d.left, d.right);
     }
 }
 
@@ -103,6 +103,47 @@ std::vector<Position> MazeExplorer::stackToPath(const std::stack<Position> &stk)
         temp.pop();
     }
     return path;
+}
+
+void MazeExplorer::blindExplore()
+{
+    auto wall_threshold = 30;
+    auto move_speed = 75;
+    auto forward_delay = 1150;
+
+    while (true)
+    {
+        if (ir_sensor_.isGoalDetected() || ir_sensor_.isStartLineDetected())
+        {
+            std::cout << "Goal or start line detected, stopping exploration.\n";
+            motor_driver_.Car_Run(brake, 0);
+            return;
+        }
+        distances d = ultra_sensors_.read_all();
+        if (d.right > wall_threshold)
+        {
+            motor_driver_.Car_Run(turnright, move_speed);
+            motor_driver_.Car_Run(brake, 0);
+        }
+        else if (d.front > wall_threshold)
+        {
+            motor_driver_.Car_Run(forward, move_speed);
+            DEV_Delay_ms(forward_delay);
+            motor_driver_.Car_Run(brake, 0);
+        }
+        else if (d.left > wall_threshold)
+        {
+            motor_driver_.Car_Run(turnleft, move_speed);
+            motor_driver_.Car_Run(brake, 0);
+        }
+        else
+        {
+            motor_driver_.Car_Run(turnaround, move_speed);
+            motor_driver_.Car_Run(forward, move_speed);
+            DEV_Delay_ms(forward_delay);
+            motor_driver_.Car_Run(brake, 0);
+        }
+    }
 }
 
 std::vector<Position> MazeExplorer::explore()
