@@ -17,6 +17,7 @@ include_directories(./Devices/Infrared-sensor)
 include_directories(./Devices/MazeSolver)
 include_directories(./Devices/MazeExplorer)
 include_directories(./Devices/MazeMap)
+include_directories(./Devices/Maze_)
 
 # Generate executable file
 add_executable(main main.cpp)

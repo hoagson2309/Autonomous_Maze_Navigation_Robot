@@ -44,33 +44,35 @@ float IRSensor::readVoltage() {
 // Thresholds need tuning based on testing
 bool IRSensor::isPathDetected() {
     float v = readVoltage();
-    return v >= 2.0f;
+    return v >= 1.0f;
 }
 
 bool IRSensor::isGoalDetected() {
     float v = readVoltage();
-      return v <= 0.20f;
+    return v <= 0.20f;
 }
 
 bool IRSensor::isStartLineDetected() {
     float v = readVoltage();
-    return (v > 0.20f && v < 2.2f);
+    return (v > 0.20f && v < 1.0f);
 }
 
 void IRSensor::test_infrared()
 {
     while (1)
     {
-        if(this->isGoalDetected())
+        auto v = readVoltage();
+        std::cout << v;
+        if(isGoalDetected())
         {
-            std::cout << "GOAL\n";
-        } else if (this->isStartLineDetected())
+            std::cout << " GOAL\n";
+        } else if (isStartLineDetected())
         {
-            std::cout<< "WHITE LINE\n";
-        } else if (this->isPathDetected())
+            std::cout<< " WHITE LINE\n";
+        } else if (isPathDetected())
         {
-            std::cout << "PATH\n";
+            std::cout << " PATH\n";
         }
+        DEV_Delay_ms(1000);
     }
-    
 }

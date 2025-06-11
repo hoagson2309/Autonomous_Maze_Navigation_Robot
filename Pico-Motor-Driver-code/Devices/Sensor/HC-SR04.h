@@ -12,6 +12,7 @@ struct distances
 };
 
 #define wall_detect 20.0f
+#define f_wall_detect 10.0f
 
 struct wall
 {
