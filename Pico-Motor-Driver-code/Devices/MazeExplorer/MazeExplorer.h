@@ -18,6 +18,7 @@ class MazeExplorer
 public:
     MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver);
     std::vector<Position> explore();
+    void blindExplore();
     bool canMove(int direction) const;
     void turnToDirection(int direction);
     void move(int direction);
