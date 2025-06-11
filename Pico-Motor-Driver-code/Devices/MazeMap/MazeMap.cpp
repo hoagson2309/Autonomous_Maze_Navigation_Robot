@@ -28,7 +28,7 @@ void MazeMap::turnRight() {
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
 
-void MazeMap::turnBack() {  //too stupid to write all the movements
+void MazeMap::turnBack() {
     motor.Car_Run(turnaround, speed);         
     motor.Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 2) % 4);

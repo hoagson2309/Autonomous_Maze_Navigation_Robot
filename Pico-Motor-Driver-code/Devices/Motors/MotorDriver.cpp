@@ -120,13 +120,13 @@ void MotorDriver::center_the_car(distances d)
 {
     if (d.left<center_threshold && d.right>center_threshold)
     {
-        Car_Run(turnright, 100, 50);
+        Car_Run(turnright, 100, 65);
         Car_Run(lateralright, 100);
         DEV_Delay_ms(225);
         Car_Run(brake, 75);
     } else if (d.right<center_threshold && d.left>center_threshold)
     {
-        Car_Run(turnleft, 100, 50);
+        Car_Run(turnleft, 100, 60);
         Car_Run(lateralleft, 100);
         DEV_Delay_ms(225);
         Car_Run(brake, 75);

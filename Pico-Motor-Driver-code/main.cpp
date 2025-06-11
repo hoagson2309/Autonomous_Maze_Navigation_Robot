@@ -22,7 +22,6 @@ int main(void)
     // Maze
     MazeMap maze_map;
 
-    // start_time = get_absolute_time();
     std::cout << "Beginning maze exploration..." << std::endl;
 
     // 1. Explore the maze and search for treasure, get path to treasure
