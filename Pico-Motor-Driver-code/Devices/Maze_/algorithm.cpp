@@ -2,12 +2,12 @@
 
 MAZE::MAZE() : sensors_(USSensor(2, 3), USSensor(4, 5), USSensor(0, 1)) {}
 
-Intersection& MAZE::add_intersection(wall wall_, Intersection& last_inter)
+Intersection& MAZE::add_intersection(wall wall_, Intersection* last_inter)
 {
     bool deadend_inter = true;
     for (int i = 0; i < 4; i++)
     {
-        if (last_inter.dir[i] == 0 || last_inter.dir[i] == 1)
+        if (last_inter->dir[i] == 0 || last_inter->dir[i] == 1)
         {
             deadend_inter = false;
         }
@@ -73,7 +73,7 @@ void MAZE::solve()
     wall walls;
     bool same_intersection = false;
     bool moved = false;
-    Intersection& last_inter;
+    Intersection* last_inter = nullptr;
     while (!infrared.isGoalDetected())
     {
         measure = sensors_.read_all();
@@ -81,18 +81,18 @@ void MAZE::solve()
         moved = false;
         if (walls.front + walls.left + walls.right < 2) // find a intersection
         {
-            car_.center_the_car(measure.left, measure.right);
+            // car_.center_the_car(measure.left, measure.right);
             if (!same_intersection)
             {
-                last_inter = add_intersection(walls, last_inter);
+                last_inter = &add_intersection(walls, last_inter);
             }
 
             for (int i = 0; i < 4; i++)
             {
-                if (last_inter.dir[i] == 0)
+                if (last_inter->dir[i] == 0)
                 {
                     turn_dir(static_cast<Dir>(i));;
-                    last_inter.dir[i]++;
+                    last_inter->dir[i]++;
                     moved = true;
                     break;
                 }
@@ -101,12 +101,12 @@ void MAZE::solve()
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    if (last_inter.dir[i] == 1)
+                    if (last_inter->dir[i] == 1)
                     {
                         turn_dir(static_cast<Dir>(i));;
                         move_(Back);
-                        backtracing();
-                        last_inter.dir[facing_]++;
+                        backtracing(measure, walls);
+                        last_inter->dir[facing_]++;
                         same_intersection = true;
                         moved = true;
                         break;
@@ -132,36 +132,38 @@ void MAZE::solve()
         else
         {
             backtracing(measure, walls);
-            last_inter.dir[facing_]++;
+            last_inter->dir[facing_]++;
             same_intersection = true;
         }
-        DEV_Delay_ms(10)
+        DEV_Delay_ms(10);
     } // while loop
+    move_(Back);
+    car_.Car_Run(brake,speed);
 }
 
 void MAZE::backtracing(distances measure_, wall walls_)
 {
     move_(Back);
-    while (walls.front + walls.left + walls.right == 2)
+    while (walls_.front + walls_.left + walls_.right == 2)
     {
-        measure = sensors_.read_all();
-        walls = sensors_.read_wall(measure);
-        if (!walls.front)
+        measure_ = sensors_.read_all();
+        walls_ = sensors_.read_wall(measure_);
+        if (!walls_.front)
         {
             move_(Front);
         }
-        else if (!walls.right)
+        else if (!walls_.right)
         {
             move_(Right);
         }
-        else if (!walls.left)
+        else if (!walls_.left)
         {
             move_(Left);
         }
     }
 }
 
-void MAZE::move_(Move move, time_t time = 1s)
+void MAZE::move_(Move move, time_t time)
 {
     absolute_time_t start_time = get_absolute_time();
     absolute_time_t end_time = get_absolute_time();
@@ -175,7 +177,7 @@ void MAZE::move_(Move move, time_t time = 1s)
             end_time = get_absolute_time();
         }
         car_.Car_Run(brake, speed);
-        facing_ = (facing_ + 1) % 4;
+        facing_ = static_cast<Dir>((facing_ + 1) % 4);
         break;
     case Front:
         car_.Car_Run(forward, speed);
@@ -188,19 +190,19 @@ void MAZE::move_(Move move, time_t time = 1s)
             end_time = get_absolute_time();
         }
         car_.Car_Run(brake, speed);
-        facing_ = (facing_ + 3) % 4;
+        facing_ = static_cast<Dir>((facing_ + 3) % 4);
         break;
     case Back:
         car_.Car_Run(turnaround, speed);
         car_.Car_Run(brake, speed);
-        facing_ = (facing_ + 2) % 4;
+        facing_ = static_cast<Dir>((facing_ + 2) % 4);
         break;
     default:
         break;
     }
 }
 
-void Maze::turn_dir(Dir direction)
+void MAZE::turn_dir(Dir direction)
 {
     auto diff = (direction - facing_ + 4) % 4;
     switch (diff)
@@ -224,16 +226,17 @@ void MAZE::escape()
 {
     wall wall_;
     int index = intersections.size() - 1;
+    Intersection* last_inter = nullptr;
     while (!infrared.isStartLineDetected())
     {
-        wall_ = sensors_.read_wall(sensors.read_all());
+        wall_ = sensors_.read_wall(sensors_.read_all());
         if (index >= 0)
-            Intersection& last_inter = intersections[index];
+            last_inter = &intersections[index];
         if (wall_.front + wall_.left + wall_.right < 2) // find a intersection
         {
             for (int i = 0; i < 4; i++)
             {
-                if (last_inter.dir[i] == 1)
+                if (last_inter->dir[i] == 1)
                 {
                     turn_dir(static_cast<Dir>(i));;
                     index --;
@@ -254,4 +257,49 @@ void MAZE::escape()
             move_(Left);
         }
     }
+    car_.Car_Run(brake,speed);
 }
+
+void MAZE::test_infrared()
+{
+    while (!infrared.isGoalDetected())
+    {
+        car_.Car_Run(forward,speed);
+        DEV_Delay_ms(1000);
+        car_.Car_Run(backward,speed);
+        DEV_Delay_ms(1000);
+        std::cout << "Running...\n";
+    }
+    car_.Car_Run(brake,speed);
+    std::cout << "Treasaure found\n";
+}
+
+void MAZE::hug_wall_right()
+{
+    while(1)
+    {
+        distances measure = sensors_.read_all();
+        wall wall_ = sensors_.read_wall(measure);
+        std::cout << "Reading wall " << wall_.left << " "<< wall_.front << " "<< wall_.right << '\n';
+        std::cout << measure.left << " "<< measure.front << " "<< measure.right << '\n';
+        if (!wall_.right)
+        {
+            DEV_Delay_ms(500);
+            car_.Car_Run(turnright, speed);
+        } else if (!wall_.front)
+        {
+            car_.Car_Run(forward, speed);
+        } else if (!wall_.left)
+        {
+            car_.Car_Run(turnleft, speed);
+        } else 
+        {
+            car_.Car_Run(turnaround, speed);
+        }
+        DEV_Delay_ms(50);
+    }
+    car_.Car_Run(brake,speed);
+}
+
+    // MAZE maze;
+    // maze.hug_wall_right();
