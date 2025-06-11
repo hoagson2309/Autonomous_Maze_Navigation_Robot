@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include "DEV_Config.h"
+#include "../Sensor/HC-SR04.h"
 
 class IRSensor
 {

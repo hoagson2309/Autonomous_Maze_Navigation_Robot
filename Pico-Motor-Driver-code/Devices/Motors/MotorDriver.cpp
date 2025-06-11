@@ -38,7 +38,7 @@ void MotorDriver::Motor_Run(UBYTE motor, DIR dir, UWORD speed_)
     PCA9685_SetLevel(MotorPin[motor][2], MotorDir[dir][1]);
 }
 
-void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
+void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_, UDOUBLE duration)
 {
     if (speed_ > 100) {
         speed_ = 100;
@@ -50,9 +50,9 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
     {
         case forward:
             Motor_Run(MOTORA, FORWARD, speed);
-            Motor_Run(MOTORB, FORWARD, speed);
+            Motor_Run(MOTORB, FORWARD, speed+1);
             Motor_Run(MOTORC, FORWARD, speed);
-            Motor_Run(MOTORD, FORWARD, speed);
+            Motor_Run(MOTORD, FORWARD, speed+1);
             break;
         case backward:
             Motor_Run(MOTORA, BACKWARD, speed);
@@ -77,14 +77,14 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
             Motor_Run(MOTORB, BACKWARD, speed);
             Motor_Run(MOTORC, FORWARD, speed);
             Motor_Run(MOTORD, BACKWARD, speed);
-            DEV_Delay_ms(turn_90deg);
+            DEV_Delay_ms(duration);
             break;
         case turnright:
             Motor_Run(MOTORA, BACKWARD, speed);
             Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, BACKWARD, speed);
             Motor_Run(MOTORD, FORWARD, speed);
-            DEV_Delay_ms(turn_90deg+10);
+            DEV_Delay_ms(duration+10);
             break;
         case turnaround:
             Motor_Run(MOTORA, BACKWARD, speed);
@@ -114,17 +114,19 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
     }
 } 
 
-#define center_threshold 15
-#define front_threshold 8
+#define center_threshold 10
+#define front_threshold 10
 void MotorDriver::center_the_car(distances d)
 {
     if (d.left<center_threshold && d.right>center_threshold)
     {
+        Car_Run(turnright, 100, 50);
         Car_Run(lateralright, 100);
         DEV_Delay_ms(250);
         Car_Run(brake, 75);
     } else if (d.right<center_threshold && d.left>center_threshold)
     {
+        Car_Run(turnleft, 100, 50);
         Car_Run(lateralleft, 100);
         DEV_Delay_ms(250);
         Car_Run(brake, 75);
@@ -133,7 +135,7 @@ void MotorDriver::center_the_car(distances d)
     if (d.front < front_threshold)
     {
         Car_Run(backward, 100);
-        DEV_Delay_ms(200);
+        DEV_Delay_ms(150);
         Car_Run(brake, 75);
     }
 }

@@ -73,7 +73,7 @@ class MotorDriver
     MotorDriver();
     void Motors_Init(void);
     void Motor_Run(UBYTE motor, DIR dir, UWORD speed_);
-    void Car_Run(CAR_DIR dir, UWORD speed_);
+    void Car_Run(CAR_DIR dir, UWORD speed_, UDOUBLE duration = turn_90deg);
     void center_the_car(distances d);
 };
 

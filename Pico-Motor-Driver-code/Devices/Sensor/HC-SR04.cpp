@@ -1,7 +1,6 @@
 #include "HC-SR04.h"
 #include "../Motors/MotorDriver.h"
 
-
 #define USSensor_speed_of_sound 0.0343f // cm/us
 
 USSensor::USSensor(uint trigPin, uint echoPin) : TRIG_PIN(trigPin), ECHO_PIN(echoPin)
@@ -33,11 +32,13 @@ float USSensor::readSensor()
     DEV_Delay_ms(10);
     DEV_Digital_Write(TRIG_PIN, 0);
 
-    while (DEV_Digital_Read(ECHO_PIN) == 0);
+    while (DEV_Digital_Read(ECHO_PIN) == 0)
+        ;
 
     absolute_time_t start = get_absolute_time();
 
-    while (DEV_Digital_Read(ECHO_PIN) == 1);
+    while (DEV_Digital_Read(ECHO_PIN) == 1)
+        ;
 
     absolute_time_t end = get_absolute_time();
 
@@ -45,12 +46,13 @@ float USSensor::readSensor()
     float distance = (duration * USSensor_speed_of_sound) / 2.0f;
     return distance;
 }
-
-
+Car_UltraSensors::Car_UltraSensors() : left_{USSensor(2, 3)}, right_{USSensor(4, 5)}, front_{USSensor(0, 1)}
+{
+}
 Car_UltraSensors::Car_UltraSensors(USSensor left, USSensor right, USSensor front)
-:   left_{left}, right_{right}, front_{front}
-{}
-
+    : left_{left}, right_{right}, front_{front}
+{
+}
 
 distances Car_UltraSensors::read_all()
 {
