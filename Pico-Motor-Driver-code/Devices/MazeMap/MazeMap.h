@@ -31,7 +31,7 @@ struct Cell
 class MazeMap
 {
 public:
-    MazeMap(Car_UltraSensors *sensors, MotorDriver *motor);
+    MazeMap();
 
     void initMaze();
     void turnLeft();
@@ -44,8 +44,8 @@ public:
     Position getRobotPosition() const;
 
 private:
-    Car_UltraSensors *sensors;
-    MotorDriver *motor;
+    Car_UltraSensors sensors;
+    MotorDriver motor;
     Cell maze[MAZE_SIZE][MAZE_SIZE]; // maze[2][1]; Cell at row 2, column 1
     Position robotPos;
 };

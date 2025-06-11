@@ -43,8 +43,8 @@ Direction getNextDirection(const Position &from, const Position &to)
         return (Direction)-1;
 }
 
-MazeExplorer::MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver)
-    : maze_map_(maze_map), ir_sensor_(ir_sensor), ultra_sensors_(ultra_sensors), motor_driver_(motor_driver) {}
+MazeExplorer::MazeExplorer(MazeMap &maze_map)
+    : maze_map_(maze_map), ultra_sensors_(USSensor(2, 3), USSensor(4, 5), USSensor(0, 1)) {}
 
 bool MazeExplorer::canMove(int direction) const
 {
@@ -123,25 +123,19 @@ void MazeExplorer::blindExplore()
         if (d.right > wall_threshold)
         {
             motor_driver_.Car_Run(turnright, move_speed);
-            motor_driver_.Car_Run(brake, 0);
         }
         else if (d.front > wall_threshold)
         {
             motor_driver_.Car_Run(forward, move_speed);
             DEV_Delay_ms(forward_delay);
-            motor_driver_.Car_Run(brake, 0);
         }
         else if (d.left > wall_threshold)
         {
             motor_driver_.Car_Run(turnleft, move_speed);
-            motor_driver_.Car_Run(brake, 0);
         }
         else
         {
             motor_driver_.Car_Run(turnaround, move_speed);
-            motor_driver_.Car_Run(forward, move_speed);
-            DEV_Delay_ms(forward_delay);
-            motor_driver_.Car_Run(brake, 0);
         }
     }
 }

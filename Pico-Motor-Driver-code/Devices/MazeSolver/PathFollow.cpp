@@ -1,7 +1,7 @@
 #include "PathFollow.h"
 
-PathFollow::PathFollow(MazeMap &maze_map, Car_UltraSensors &sensors, MotorDriver &motor_driver)
-    : maze_map_(maze_map), sensors_(sensors), motor_driver_(motor_driver) {}
+PathFollow::PathFollow(MazeMap &maze_map)
+    : maze_map_(maze_map), sensors_(USSensor(2, 3), USSensor(4, 5), USSensor(0, 1)) {}
 
 bool PathFollow::followPath(const std::vector<Position> &path, int num_moves)
 {

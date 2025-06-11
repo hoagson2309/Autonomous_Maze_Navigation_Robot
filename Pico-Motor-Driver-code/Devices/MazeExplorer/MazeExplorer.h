@@ -16,7 +16,7 @@ Direction getNextDirection(const Position &from, const Position &to);
 class MazeExplorer
 {
 public:
-    MazeExplorer(MazeMap &maze_map, IRSensor &ir_sensor, Car_UltraSensors &ultra_sensors, MotorDriver &motor_driver);
+    MazeExplorer(MazeMap &maze_map);
     std::vector<Position> explore();
     void blindExplore();
     bool canMove(int direction) const;
@@ -26,9 +26,9 @@ public:
 
 private:
     MazeMap &maze_map_;
-    IRSensor &ir_sensor_;
-    Car_UltraSensors &ultra_sensors_;
-    MotorDriver &motor_driver_;
+    IRSensor ir_sensor_;
+    Car_UltraSensors ultra_sensors_;
+    MotorDriver motor_driver_;
     bool isWithinBounds(int x, int y) const;
 };
 

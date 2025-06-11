@@ -9,15 +9,15 @@
 class PathFollow
 {
 public:
-    PathFollow(MazeMap &maze_map, Car_UltraSensors &sensors, MotorDriver &motor_driver);
+    PathFollow(MazeMap &maze_map);
 
     bool followPath(const std::vector<Position> &path, int num_moves = -1);
     void turnToDirection(int direction);
 
 private:
     MazeMap &maze_map_;
-    Car_UltraSensors &sensors_;
-    MotorDriver &motor_driver_;
+    Car_UltraSensors sensors_;
+    MotorDriver motor_driver_;
 
     bool moveToNext(const Position &next);
 };

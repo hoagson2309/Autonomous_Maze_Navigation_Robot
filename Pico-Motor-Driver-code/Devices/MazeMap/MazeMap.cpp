@@ -1,6 +1,6 @@
 #include "MazeMap.h"
 
-MazeMap::MazeMap(Car_UltraSensors* sensors, MotorDriver* motor) : sensors(sensors), motor(motor) {
+MazeMap::MazeMap() :  sensors(USSensor(2, 3), USSensor(4, 5), USSensor(0, 1)), motor() {
     robotPos = {10, 10, NORTH};
     initMaze();
 }
@@ -17,27 +17,27 @@ void MazeMap::initMaze() {                                //initialize the maze
 }
 
 void MazeMap::turnLeft() {
-    motor->Car_Run(turnleft, speed);         //command robot to turn 90 degree left
-    motor->Car_Run(brake, 0);
+    motor.Car_Run(turnleft, speed);         //command robot to turn 90 degree left
+    motor.Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 3) % 4); //left turn: +3 % 4 = -1 mod 4 = rotate counter-clockwise.
 }
 
 void MazeMap::turnRight() {
-    motor->Car_Run(turnright, speed);         //command robot to turn 90 degree right
-    motor->Car_Run(brake, 0);
+    motor.Car_Run(turnright, speed);         //command robot to turn 90 degree right
+    motor.Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 1) % 4); //right turn: +1 % 4 = rotate clockwise.
 }
 
 void MazeMap::turnBack() {  //too stupid to write all the movements
-    motor->Car_Run(turnaround, speed);         
-    motor->Car_Run(brake, 0);
+    motor.Car_Run(turnaround, speed);         
+    motor.Car_Run(brake, 0);
     robotPos.dir = (Direction)((robotPos.dir + 2) % 4);
 }
 
 void MazeMap::moveForward() {   
-    motor->Car_Run(forward, speed);      //move forward a fixed amount
+    motor.Car_Run(forward, speed);      //move forward a fixed amount
     DEV_Delay_ms(1150); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
-    motor->Car_Run(brake, 0);
+    motor.Car_Run(brake, 0);
 
     // update position (x, y) based on direction
     switch(robotPos.dir) {
@@ -52,7 +52,7 @@ void MazeMap::moveForward() {
 #define wall_detection 20.0f
 
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
-    distances d = sensors->read_all();           // reads all 3 sensors
+    distances d = sensors.read_all();           // reads all 3 sensors
 
     int x = robotPos.x, y = robotPos.y;
 
