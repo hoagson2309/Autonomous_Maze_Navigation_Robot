@@ -8,7 +8,6 @@ aux_source_directory(./Infrared-sensor DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./MazeMap DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./MazeSolver DIR_Pico_Servo_Driver_SRCS)
 aux_source_directory(./MazeExplorer DIR_Pico_Servo_Driver_SRCS)
-aux_source_directory(./Maze_ DIR_Pico_Servo_Driver_SRCS)
 
 include_directories(../lib/Config)
 

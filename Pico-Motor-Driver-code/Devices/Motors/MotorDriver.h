@@ -39,7 +39,7 @@
 #define MOTORC 2
 #define MOTORD 3
 
-#define turn_90deg 570
+#define turn_90deg 580
 #define turn_180deg (turn_90deg*2)
 
 #define speed 75
