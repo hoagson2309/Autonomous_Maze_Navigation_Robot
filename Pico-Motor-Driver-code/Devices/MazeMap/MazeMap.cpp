@@ -37,7 +37,7 @@ void MazeMap::turnBack() {  //too stupid to write all the movements
 bool MazeMap::moveForward() {   
     IRSensor temp;
     motor.Car_Run(forward, speed);      //move forward a fixed amount
-    bool detected = temp.delay_ms(1190); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
+    bool detected = temp.delay_ms(1185); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
     motor.Car_Run(brake, 0);
 
     // update position (x, y) based on direction

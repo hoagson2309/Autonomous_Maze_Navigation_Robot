@@ -17,6 +17,7 @@ bool PathFollow::followPath(const std::vector<Position> &path, int num_moves)
         ++moves;
         distances d = sensors_.read_all();
         motor_driver_.center_the_car(d);
+        DEV_Delay_ms(50);
     }
     return true;
 }
