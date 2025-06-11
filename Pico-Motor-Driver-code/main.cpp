@@ -9,7 +9,10 @@
 #include "servo.h"
 #include "MazeExplorer.h"
 #include "PathFollow.h"
-// #include "LCD1602.h"
+<<<<<<< HEAD
+#include "lcd_display.hpp"
+=======
+
 
 int main(void)
 {
