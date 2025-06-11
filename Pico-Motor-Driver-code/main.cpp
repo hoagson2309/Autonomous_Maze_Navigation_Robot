@@ -13,23 +13,11 @@
 int main(void)
 {
     stdio_init_all();
-    DEV_Delay_ms(3000);
+    DEV_Delay_ms(2000);
     if (DEV_Module_Init() != 0)
     {
         return 1;
     }
-
-    // // Sensors
-    // auto f_sensor = USSensor(0, 1);
-    // auto l_sensor = USSensor(2, 3);
-    // auto r_sensor = USSensor(4, 5);
-    // auto car_sensors = Car_UltraSensors(l_sensor, r_sensor, f_sensor);
-
-    // uint infrared_pins[3] = {26, 27, 28};
-    // auto infrared = IRSensor(infrared_pins);
-
-    // // Motors
-    // auto motor_driver = MotorDriver();
 
     // Maze
     MazeMap maze_map;

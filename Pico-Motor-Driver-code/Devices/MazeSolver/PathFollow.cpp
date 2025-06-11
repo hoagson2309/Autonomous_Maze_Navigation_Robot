@@ -52,5 +52,7 @@ bool PathFollow::moveToNext(const Position &next)
     }
 
     maze_map_.moveForward();
+    distances d = ultra_sensors_.read_all();
+    motor_driver_.center_the_car(d);
     return true;
 }

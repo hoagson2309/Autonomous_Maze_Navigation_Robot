@@ -30,6 +30,7 @@ private:
     Car_UltraSensors ultra_sensors_;
     MotorDriver motor_driver_;
     bool isWithinBounds(int x, int y) const;
+    bool detected = false;
 };
 
 #endif

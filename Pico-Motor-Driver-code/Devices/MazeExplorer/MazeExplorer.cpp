@@ -80,11 +80,11 @@ void MazeExplorer::move(int direction)
     turnToDirection(direction);
     if (canMove(direction))
     {
-        maze_map_.moveForward();
+        detected = maze_map_.moveForward();
         maze_map_.updateWalls();
 
         distances d = ultra_sensors_.read_all();
-        motor_driver_.center_the_car(d.left, d.right);
+        motor_driver_.center_the_car(d);
     }
 }
 
@@ -149,8 +149,8 @@ std::vector<Position> MazeExplorer::explore()
     while (!stk.empty())
     {
         std::cout << "------------------------------------\n";
-
-        if (ir_sensor_.isGoalDetected() || ir_sensor_.isStartLineDetected())
+        
+        if (detected)
         {
             maze_map_.printMaze();
             return stackToPath(stk);

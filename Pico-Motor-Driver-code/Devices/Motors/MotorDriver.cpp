@@ -114,18 +114,26 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_)
     }
 } 
 
-#define center_threshold 10
-void MotorDriver::center_the_car(float l, float r)
+#define center_threshold 15
+#define front_threshold 8
+void MotorDriver::center_the_car(distances d)
 {
-    if (l<center_threshold && r>center_threshold)
+    if (d.left<center_threshold && d.right>center_threshold)
     {
         Car_Run(lateralright, 100);
-        DEV_Delay_ms(100);
+        DEV_Delay_ms(250);
         Car_Run(brake, 75);
-    } else if (r<center_threshold && l>center_threshold)
+    } else if (d.right<center_threshold && d.left>center_threshold)
     {
         Car_Run(lateralleft, 100);
-        DEV_Delay_ms(100);
+        DEV_Delay_ms(250);
+        Car_Run(brake, 75);
+    }
+
+    if (d.front < front_threshold)
+    {
+        Car_Run(backward, 100);
+        DEV_Delay_ms(200);
         Car_Run(brake, 75);
     }
 }

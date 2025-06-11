@@ -76,3 +76,19 @@ void IRSensor::test_infrared()
         DEV_Delay_ms(1000);
     }
 }
+
+bool IRSensor::delay_ms(UDOUBLE xms)
+{
+    absolute_time_t start_time, end_time;
+    start_time = get_absolute_time();
+    end_time = get_absolute_time();
+    bool detect = false;
+    while (absolute_time_diff_us(start_time, end_time) / 1000 < xms)
+    {
+        if (isGoalDetected() || isStartLineDetected())
+            detect = true;
+
+        end_time = get_absolute_time();
+    }
+    return detect;
+}

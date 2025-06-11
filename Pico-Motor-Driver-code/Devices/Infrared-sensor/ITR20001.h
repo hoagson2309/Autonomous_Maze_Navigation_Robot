@@ -18,6 +18,7 @@ public:
     bool isGoalDetected();      // Detect gold coin
     bool isStartLineDetected(); // detect white/dark line at start
     void test_infrared();
+    bool delay_ms(UDOUBLE xms);
 };
 
 #endif

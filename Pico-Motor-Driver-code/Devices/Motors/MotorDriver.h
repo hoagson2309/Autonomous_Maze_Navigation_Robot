@@ -16,6 +16,7 @@
 #ifndef __MOTORDRIVER_H_
 #define __MOTORDRIVER_H_
 
+#include "../Sensor/HC-SR04.h"
 #include "DEV_Config.h"
 #include "PCA9685.h"
 
@@ -73,7 +74,7 @@ class MotorDriver
     void Motors_Init(void);
     void Motor_Run(UBYTE motor, DIR dir, UWORD speed_);
     void Car_Run(CAR_DIR dir, UWORD speed_);
-    void center_the_car(float l, float r);
+    void center_the_car(distances d);
 };
 
 #endif

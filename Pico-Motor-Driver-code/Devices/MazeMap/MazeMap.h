@@ -3,6 +3,7 @@
 
 #include "../Motors/MotorDriver.h"
 #include "../Sensor/HC-SR04.h"
+#include "../Infrared-sensor/ITR20001.h"
 #include <stdio.h>
 
 #define MAZE_SIZE 20
@@ -37,7 +38,7 @@ public:
     void turnLeft();
     void turnRight();
     void turnBack();
-    void moveForward();
+    bool moveForward();
     void updateWalls();
     void printMaze();
     Cell (&getMaze())[MAZE_SIZE][MAZE_SIZE];

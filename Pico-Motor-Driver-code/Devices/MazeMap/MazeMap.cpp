@@ -34,9 +34,10 @@ void MazeMap::turnBack() {  //too stupid to write all the movements
     robotPos.dir = (Direction)((robotPos.dir + 2) % 4);
 }
 
-void MazeMap::moveForward() {   
+bool MazeMap::moveForward() {   
+    IRSensor temp;
     motor.Car_Run(forward, speed);      //move forward a fixed amount
-    DEV_Delay_ms(1150); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
+    bool detected = temp.delay_ms(1180); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
     motor.Car_Run(brake, 0);
 
     // update position (x, y) based on direction
@@ -47,6 +48,7 @@ void MazeMap::moveForward() {
         case WEST:  robotPos.x--; break;    //move left
     }
     maze[robotPos.y][robotPos.x].visited = true;   //mark new cell as visited
+    return detected;
 }
 
 #define wall_detection 20.0f
