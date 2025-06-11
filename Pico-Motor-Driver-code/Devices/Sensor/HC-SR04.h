@@ -39,6 +39,7 @@ class Car_UltraSensors
     USSensor front_;
 
 public:
+    Car_UltraSensors();
     Car_UltraSensors(USSensor left, USSensor right, USSensor front);
     distances read_all();
     wall read_wall(distances m);

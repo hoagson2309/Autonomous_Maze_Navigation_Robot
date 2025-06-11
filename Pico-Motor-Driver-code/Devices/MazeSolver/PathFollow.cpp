@@ -15,6 +15,8 @@ bool PathFollow::followPath(const std::vector<Position> &path, int num_moves)
             return false;
         }
         ++moves;
+        distances d = sensors_.read_all();
+        motor_driver_.center_the_car(d);
     }
     return true;
 }
@@ -52,7 +54,5 @@ bool PathFollow::moveToNext(const Position &next)
     }
 
     maze_map_.moveForward();
-    distances d = ultra_sensors_.read_all();
-    motor_driver_.center_the_car(d);
     return true;
 }

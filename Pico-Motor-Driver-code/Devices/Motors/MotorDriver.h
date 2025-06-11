@@ -39,7 +39,7 @@
 #define MOTORC 2
 #define MOTORD 3
 
-#define turn_90deg 570
+#define turn_90deg 580
 #define turn_180deg (turn_90deg*2)
 
 #define speed 75
@@ -73,7 +73,7 @@ class MotorDriver
     MotorDriver();
     void Motors_Init(void);
     void Motor_Run(UBYTE motor, DIR dir, UWORD speed_);
-    void Car_Run(CAR_DIR dir, UWORD speed_);
+    void Car_Run(CAR_DIR dir, UWORD speed_, UDOUBLE duration = turn_90deg);
     void center_the_car(distances d);
 };
 
