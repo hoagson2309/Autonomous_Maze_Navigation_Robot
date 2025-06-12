@@ -84,7 +84,7 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_, UDOUBLE duration)
             Motor_Run(MOTORB, FORWARD, speed);
             Motor_Run(MOTORC, BACKWARD, speed);
             Motor_Run(MOTORD, FORWARD, speed);
-            DEV_Delay_ms(duration);
+            DEV_Delay_ms(duration+5);
             break;
         case turnaround:
             Motor_Run(MOTORA, BACKWARD, speed);
@@ -114,19 +114,19 @@ void MotorDriver::Car_Run(CAR_DIR dir, UWORD speed_, UDOUBLE duration)
     }
 } 
 
-#define center_threshold 10
+#define center_threshold 9
 #define front_threshold 11
 void MotorDriver::center_the_car(distances d)
 {
     if (d.left<center_threshold && d.right>center_threshold)
     {
-        Car_Run(turnright, 100, 65);
+        Car_Run(turnright, 100, 50);
         Car_Run(lateralright, 100);
         DEV_Delay_ms(225);
         Car_Run(brake, 75);
     } else if (d.right<center_threshold && d.left>center_threshold)
     {
-        Car_Run(turnleft, 100, 60);
+        Car_Run(turnleft, 100, 50);
         Car_Run(lateralleft, 100);
         DEV_Delay_ms(225);
         Car_Run(brake, 75);

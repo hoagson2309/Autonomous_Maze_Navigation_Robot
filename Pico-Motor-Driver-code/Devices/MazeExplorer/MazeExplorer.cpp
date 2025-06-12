@@ -80,11 +80,9 @@ void MazeExplorer::move(int direction)
     turnToDirection(direction);
     if (canMove(direction))
     {
+        motor_driver_.center_the_car(ultra_sensors_.read_all());
         detected = maze_map_.moveForward();
         maze_map_.updateWalls();
-
-        distances d = ultra_sensors_.read_all();
-        motor_driver_.center_the_car(d);
     }
 }
 
