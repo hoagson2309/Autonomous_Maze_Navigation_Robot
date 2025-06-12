@@ -37,7 +37,7 @@ void MazeMap::turnBack() {
 bool MazeMap::moveForward() {   
     IRSensor temp;
     motor.Car_Run(forward, speed);      //move forward a fixed amount
-    bool detected = temp.delay_ms(1185); // CALIBRATE THIS TO MOVE EXACTLY 1 BLOCK
+    bool detected = temp.delay_ms(1175); // speed for 75%
     motor.Car_Run(brake, 0);
 
     // update position (x, y) based on direction
@@ -51,7 +51,7 @@ bool MazeMap::moveForward() {
     return detected;
 }
 
-#define wall_detection 22.0f
+#define wall_detection 25.0f
 
 void MazeMap::updateWalls() {                    //use ultrasonic sensor to detect walls
     distances d = sensors.read_all();           // reads all 3 sensors

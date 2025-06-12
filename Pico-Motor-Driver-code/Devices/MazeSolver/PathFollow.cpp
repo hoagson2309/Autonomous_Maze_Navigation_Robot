@@ -53,7 +53,6 @@ bool PathFollow::moveToNext(const Position &next)
     {
         return false;
     }
-
     maze_map_.moveForward();
     return true;
 }
