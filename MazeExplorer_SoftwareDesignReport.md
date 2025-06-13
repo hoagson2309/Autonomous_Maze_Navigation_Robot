@@ -1,14 +1,22 @@
-# Software Design Report – MazeExplorer
+---
+title: Maze Explorer - Software Design Report
+author: Edvinas Norkus
+studentnumber: 5746669
+email: 574669@student.saxion.nl
+date: 10/06/2025
+---
+
+# Software Design Report – PathFollow
 
 ## 1. Introduction
 
-This document describes the design of the `MazeExplorer` class implemented in C++. It focuses on the architectural understanding and class design using System Context and Class Diagrams, created with PlantUML.
+This document describes the design of the `PathFollow` class implemented in C++. It focuses on the architectural understanding and class design using System Context and Class Diagrams, created with PlantUML.
 
-The `MazeExplorer` class is responsible for navigating through a maze using various sensors and motor controls. It interacts with the `MazeMap` to keep track of the robot's position and the maze's structure.
+The `PathFollow` class is responsible for autonomously following a given path through the maze. It interacts with the `MazeMap` for position and wall data, `Car_UltraSensors` for obstacle detection, and `MotorDriver` for movement control.
 
 ## 2. System Context Diagram
 
-The system consists of the MazeExplorer algorithm core, which interacts with the MazeMap, IRSensor, Car_UltraSensors, and MotorDriver to explore the maze.
+The system consists of the PathFollow algorithm core, which interacts with the MazeMap, Car_UltraSensors, and MotorDriver to follow a path.
 
 <center style="margin-bottom:20px">
 
@@ -16,30 +24,27 @@ The system consists of the MazeExplorer algorithm core, which interacts with the
 skinparam defaultTextAlignment center
 scale 250 height
 
-storage "\nMaze Explorer\n" as Core #white;line.dashed;line:darkgrey;
+storage "\nPathFollow\n" as Core #white;line.dashed;line:darkgrey;
 
 Rectangle "Maze Map" as Maze
-Rectangle "IR Sensor" as IRSensor
 Rectangle "Ultrasonic Sensors" as UltraSensors
 Rectangle "Motor Driver" as Motor
-Rectangle "Position Tracking" as Position
+Rectangle "Path (List<Position>)" as Path
 
-Core -left-> Maze : getMaze(),\ngetRobotPosition(),\nupdateWalls()
-Core --> IRSensor : isGoalDetected(),\nisStartLineDetected()
-Core --> UltraSensors : read_all()
-Core --> Motor : Car_Run(command, speed),\nmoveForward(),\nturnLeft(),\nturnRight(),\nturnBack()
-
-Maze -right-> Core : grid with walls,\nrobot position
-Position -down-> Core : current_x,\ncurrent_y,\ncurrent_heading
-UltraSensors -up-> Core : distances (left,\nright,\nfront)
+Core -right-> Maze : getRobotPosition(),\ngetMaze(),\nmoveForward(),\nturnLeft(),\nturnRight()
+Core -left-> UltraSensors : read_all()
+Core -down-> Motor : Car_Run(command, speed),\ncenter_the_car(left, right)
+Core <-up- Path : vector<Position>
+Maze -left-> Core : wall data,\nposition
+UltraSensors -right-> Core : distances (left,\nright,\nfront)
 ```
 
-<figcaption>Figure 1. System Context Diagram of the MazeExplorer module.</figcaption>
+<figcaption>Figure 1. System Context Diagram of the PathFollow module.</figcaption>
 </center>
 
 ## 3. Class Diagram
 
-This diagram shows the structure of the `MazeExplorer` class, including its interface and interactions with the `MazeMap`, `IRSensor`, `Car_UltraSensors`, and `MotorDriver`.
+This diagram shows the structure of the `PathFollow` class, including its interface and interactions with the `MazeMap`, `Car_UltraSensors`, and `MotorDriver`.
 
 <center style="margin-bottom:20px">
 
@@ -65,18 +70,17 @@ class Cell {
 }
 
 class MazeMap {
-    + getMaze() : vector<vector<Cell>>
     + getRobotPosition() : Position
-    + updateWalls() : void
+    + getMaze() : vector<vector<Cell>>
     + moveForward() : void
     + turnLeft() : void
     + turnRight() : void
-    + turnBack() : void
 }
 
-class IRSensor {
-    + isGoalDetected() : bool
-    + isStartLineDetected() : bool
+struct distances {
+    + float left
+    + float right
+    + float front
 }
 
 class Car_UltraSensors {
@@ -85,34 +89,28 @@ class Car_UltraSensors {
 
 class MotorDriver {
     + Car_Run(command, speed) : void
-    + moveForward() : void
-    + turnLeft() : void
-    + turnRight() : void
-    + turnBack() : void
+    + center_the_car(left, right) : void
 }
 
-class MazeExplorer {
-    + MazeExplorer(maze_map : MazeMap&, ir_sensor : IRSensor&, ultra_sensors : Car_UltraSensors&, motor_driver : MotorDriver&)
-    + explore() : vector<Position>
-    + canMove(direction : int) : bool
+class PathFollow {
+    + PathFollow(maze_map : MazeMap&, sensors : Car_UltraSensors&, motor_driver : MotorDriver&)
+    + followPath(path : vector<Position>, num_moves : int = -1) : bool
     + turnToDirection(direction : int) : void
-    + move(direction : int) : void
-    + stackToPath(stk : stack<Position>) : vector<Position>
-    + isWithinBounds(x : int, y : int) : bool
+    - moveToNext(next : Position) : bool
+    - isPathClear() : bool
 }
 
-MazeExplorer --> MazeMap
-MazeExplorer --> IRSensor
-MazeExplorer --> Car_UltraSensors
-MazeExplorer --> MotorDriver
+PathFollow --> MazeMap
+PathFollow --> Car_UltraSensors
+PathFollow --> MotorDriver
 MazeMap --> Position
 MazeMap --> Cell
 MazeMap --> Direction
 ```
 
-<figcaption>Figure 2. Class diagram of MazeExplorer and its dependencies.</figcaption>
+<figcaption>Figure 2. Class diagram of PathFollow and its dependencies.</figcaption>
 </center>
 
 ## 4. Conclusion
 
-This report outlines the architectural and class design of the `MazeExplorer` module using UML diagrams created in PlantUML. The design promotes maintainability and scalability, ensuring the robot can effectively navigate the maze.
+This report outlines the architectural and class design of the `PathFollow` module using UML diagrams created in PlantUML. The design ensures modularity and clear separation of concerns, enabling robust and maintainable path-following behavior for the robot.

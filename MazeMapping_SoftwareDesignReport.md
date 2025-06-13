@@ -1,6 +1,5 @@
-
 ---
-title: Maze Solver - Software Design Report
+title: Maze Mapping - Software Design Report
 author: Son Cao
 date: 29 May 2025
 ---

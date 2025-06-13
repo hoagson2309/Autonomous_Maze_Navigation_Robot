@@ -36,13 +36,16 @@ Figure 1. The Main system context diagram showing how the Raspberry Pi Pico inte
 
 ```plantuml
 class IRSensor  {
-    - uint SENSOR_PIN[3]
+    - uint SENSOR_PIN[3] = {26, 27, 28}
+    + IRSensor()
     + IRSensor(pins: uint[3])
     + setupSensor()
     + readVoltage() : float
     + isPathDetected() : bool
     + isGoalDetected() : bool
     + isStartLineDetected() : bool
+    + test_infrared()
+    + delay_ms(xms: UDOUBLE) : bool
 }
 ```
 

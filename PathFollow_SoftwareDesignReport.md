@@ -1,16 +1,20 @@
+---
+title: Path Follower - Software Design Report
+author: Edvinas Norkus
+studentnumber: 5746669
+email: 574669@student.saxion.nl
+date: 13/06/2025
+---
+
 # Software Design Report – PathFollow
 
 ## 1. Introduction
 
-This document describes the design of the `PathFollow` class implemented in C++. It focuses on the architectural understanding and class design using System Context and Class Diagrams, created with PlantUML.
-
-The `PathFollow` class is responsible for autonomously following a given path through the maze. It interacts with the `MazeMap` for position and wall data, `Car_UltraSensors` for obstacle detection, and `MotorDriver` for movement control.
+This document describes the design of the `PathFollow` class implemented in C++. The `PathFollow` module is responsible for autonomously following a given path through the maze, using sensor feedback and motor control. It interacts with the `MazeMap` for position and wall data, `Car_UltraSensors` for obstacle detection, `IRSensor` for line and goal detection, and `MotorDriver` for movement control. The design emphasizes modularity, allowing the path-following logic to be easily adapted or extended as the robot's capabilities evolve.
 
 ## 2. System Context Diagram
 
-The system consists of the PathFollow algorithm core, which interacts with the MazeMap, Car_UltraSensors, and MotorDriver to follow a path.
-
-<center style="margin-bottom:20px">
+The system consists of the PathFollow algorithm core, which interacts with the MazeMap, IRSensor, Car_UltraSensors, and MotorDriver to follow a path.
 
 ```plantuml
 skinparam defaultTextAlignment center
@@ -19,26 +23,28 @@ scale 250 height
 storage "\nPathFollow\n" as Core #white;line.dashed;line:darkgrey;
 
 Rectangle "Maze Map" as Maze
+Rectangle "IR Sensors" as IRSensor
 Rectangle "Ultrasonic Sensors" as UltraSensors
 Rectangle "Motor Driver" as Motor
 Rectangle "Path (List<Position>)" as Path
 
+UltraSensors -[hidden]up-> Motor
+
 Core -right-> Maze : getRobotPosition(),\ngetMaze(),\nmoveForward(),\nturnLeft(),\nturnRight()
+Core -left-> IRSensor : isPathDetected(),\nisGoalDetected(),\nisStartLineDetected()
 Core -left-> UltraSensors : read_all()
-Core -down-> Motor : Car_Run(command, speed)
+Core -down-> Motor : Car_Run(command, speed),\ncenter_the_car(left, right)
 Core <-up- Path : vector<Position>
 Maze -left-> Core : wall data,\nposition
+IRSensor -right-> Core : path/goal/start detection
 UltraSensors -right-> Core : distances (left,\nright,\nfront)
 ```
 
-<figcaption>Figure 1. System Context Diagram of the PathFollow module.</figcaption>
-</center>
+**Figure 1.** System Context Diagram of the PathFollow module.
 
 ## 3. Class Diagram
 
-This diagram shows the structure of the `PathFollow` class, including its interface and interactions with the `MazeMap`, `Car_UltraSensors`, and `MotorDriver`.
-
-<center style="margin-bottom:20px">
+This diagram shows the structure of the `PathFollow` class, including its interface and interactions with the `MazeMap`, `IRSensor`, `Car_UltraSensors`, and `MotorDriver`.
 
 ```plantuml
 scale 200 height
@@ -75,6 +81,13 @@ struct distances {
     + float front
 }
 
+class IRSensor {
+    + readVoltage() : float
+    + isPathDetected() : bool
+    + isGoalDetected() : bool
+    + isStartLineDetected() : bool
+}
+
 class Car_UltraSensors {
     + read_all() : distances
 }
@@ -85,7 +98,7 @@ class MotorDriver {
 }
 
 class PathFollow {
-    + PathFollow(maze_map : MazeMap&, sensors : Car_UltraSensors&, motor_driver : MotorDriver&)
+    + PathFollow(maze_map : MazeMap&, ir_sensor : IRSensor&, sensors : Car_UltraSensors&, motor_driver : MotorDriver&)
     + followPath(path : vector<Position>, num_moves : int = -1) : bool
     + turnToDirection(direction : int) : void
     - moveToNext(next : Position) : bool
@@ -93,6 +106,7 @@ class PathFollow {
 }
 
 PathFollow --> MazeMap
+PathFollow --> IRSensor
 PathFollow --> Car_UltraSensors
 PathFollow --> MotorDriver
 MazeMap --> Position
@@ -100,9 +114,8 @@ MazeMap --> Cell
 MazeMap --> Direction
 ```
 
-<figcaption>Figure 2. Class diagram of PathFollow and its dependencies.</figcaption>
-</center>
+**Figure 2.** Class diagram of PathFollow and its dependencies.
 
 ## 4. Conclusion
 
-This report outlines the architectural and class design of the `PathFollow` module using UML diagrams created in PlantUML. The design ensures modularity and clear separation of concerns, enabling robust and maintainable path-following behavior for the robot.
+The updated PathFollow module design reflects the integration of the IRSensor for line and goal detection, in addition to the MazeMap and Car_UltraSensors. This modular approach allows the robot to robustly follow paths, detect goals, and avoid obstacles. The design ensures clear separation of concerns, maintainability, and adaptability for

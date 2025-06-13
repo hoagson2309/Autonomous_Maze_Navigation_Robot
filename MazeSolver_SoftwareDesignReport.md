@@ -1,3 +1,11 @@
+---
+title: Maze Solver - Software Design Report
+author: Edvinas Norkus
+studentnumber: 5746669
+email: 574669@student.saxion.nl
+date: 10/06/2025
+---
+
 # Software Design Report – Maze Solver
 
 ## 1. Introduction
