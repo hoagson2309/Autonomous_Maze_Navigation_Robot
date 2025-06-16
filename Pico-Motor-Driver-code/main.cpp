@@ -11,7 +11,7 @@
 #include "servo.h"
 #include "MazeExplorer.h"
 #include "PathFollow.h"
-#include "lcd.h"
+#include "seven-segment.h"
 
 int main(void)
 {
@@ -21,10 +21,6 @@ int main(void)
     {
         return 1;
     }
-    LCD myLCD;
-    myLCD.init();
-    myLCD.set_backlight(1);
-    myLCD.clear();
 
     // Maze
     MazeMap maze_map;
@@ -32,7 +28,6 @@ int main(void)
     std::cout << "Beginning maze exploration..." << std::endl;
     absolute_time_t start_time, end_time;
     start_time = get_absolute_time();
-    end_time = get_absolute_time();
 
     // 1. Explore the maze and search for treasure, get path to treasure
     MazeExplorer explorer(maze_map);
@@ -40,14 +35,25 @@ int main(void)
 
     std::cout << "Treasure found! Maze mapped." << std::endl;
 
+    end_time = get_absolute_time();
     uint time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
-    float time_s = round(time_ms / 10.0f) / 100.0f;
-    std::ostringstream oss;
-    oss << std::fixed << std::setprecision(2) << time_s;
-    std::string time_str = oss.str();
-    myLCD.print(time_str.c_str());
+    uint time_s = time_ms / 1000;
+    std::cout << "Time: " << time_ms << " | " << time_s << "\n";
 
-    DEV_Delay_ms (2000);
+    absolute_time_t show_time = get_absolute_time();
+    SevenSegment display;
+    display.set_number(time_s);
+    while (true)
+    {
+        display.update();
+        DEV_Delay_us(500);
+        if (absolute_time_diff_us(show_time, get_absolute_time()) / 1000 > 5000)
+        {
+            display.turn_off();
+            break;
+        }
+    }
+
     // // 2. Return to entrance using the path (reverse the path to treasure)
 
     PathFollow path_follower(maze_map);
@@ -56,26 +62,3 @@ int main(void)
 
     std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
 }
-
-// int main()
-// {
-//     stdio_init_all();
-
-//     LCD myLCD;
-//     myLCD.init();
-//     myLCD.clear();
-//     myLCD.print("HELLO   ");
-//     sleep_ms(1500);
-//     myLCD.set_backlight(0);
-//     sleep_ms(1500);
-//     myLCD.clear();
-//     myLCD.print_wrapped("0123456789012345BYE");
-//     sleep_ms(2500);
-//     myLCD.clear();
-//     myLCD.set_backlight(1);
-
-//     while (true)
-//     {
-//         sleep_ms(1000);
-//     }
-// }
