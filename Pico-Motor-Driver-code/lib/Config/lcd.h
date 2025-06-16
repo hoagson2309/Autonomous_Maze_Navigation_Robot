@@ -29,13 +29,14 @@ private:
     // RW - GND
     // A - 3V3
     // K - resistor to LCD_BL
-    static constexpr uint LCD_D4 = 2;
-    static constexpr uint LCD_D5 = 3;
-    static constexpr uint LCD_D6 = 4;
-    static constexpr uint LCD_D7 = 5;
-    static constexpr uint LCD_RS = 14;
-    static constexpr uint LCD_E = 15;
-    static constexpr uint LCD_BL = 16;
+
+    static constexpr uint LCD_D4 = 16;
+    static constexpr uint LCD_D5 = 17;
+    static constexpr uint LCD_D6 = 18;
+    static constexpr uint LCD_D7 = 19;
+    static constexpr uint LCD_RS = 15;
+    static constexpr uint LCD_E = 14;
+    static constexpr uint LCD_BL = 9;
 };
 
 #endif

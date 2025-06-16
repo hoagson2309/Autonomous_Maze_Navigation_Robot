@@ -21,10 +21,6 @@ int main(void)
     {
         return 1;
     }
-    LCD myLCD;
-    myLCD.init();
-    myLCD.set_backlight(1);
-    myLCD.clear();
 
     // Maze
     MazeMap maze_map;
@@ -45,7 +41,6 @@ int main(void)
     std::ostringstream oss;
     oss << std::fixed << std::setprecision(2) << time_s;
     std::string time_str = oss.str();
-    myLCD.print(time_str.c_str());
 
     DEV_Delay_ms (2000);
     // // 2. Return to entrance using the path (reverse the path to treasure)
@@ -70,7 +65,7 @@ int main(void)
 //     sleep_ms(1500);
 //     myLCD.clear();
 //     myLCD.print_wrapped("0123456789012345BYE");
-//     sleep_ms(2500);
+//     sleep_ms(10000);
 //     myLCD.clear();
 //     myLCD.set_backlight(1);
 
