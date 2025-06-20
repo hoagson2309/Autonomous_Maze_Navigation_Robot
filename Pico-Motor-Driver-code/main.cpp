@@ -61,4 +61,19 @@ int main(void)
     path_follower.followPath(path_to_treasure);
 
     std::cout << "Exit (entrance) reached. Mission complete!" << std::endl;
+    end_time = get_absolute_time();
+    time_ms = absolute_time_diff_us(start_time, end_time) / 1000;
+    time_s = time_ms / 1000;
+    show_time = get_absolute_time();
+    display.set_number(time_s);
+    while (true)
+    {
+        display.update();
+        DEV_Delay_us(500);
+        if (absolute_time_diff_us(show_time, get_absolute_time()) / 1000 > 5000)
+        {
+            display.turn_off();
+            break;
+        }
+    }
 }

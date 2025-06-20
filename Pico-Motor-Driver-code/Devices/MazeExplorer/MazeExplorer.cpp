@@ -164,9 +164,9 @@ std::vector<Position> MazeExplorer::explore()
 
         bool moved = false;
         int dir_order[4];
-        dir_order[2] = (curr.dir + 1) % 4; // left
+        dir_order[0] = (curr.dir + 3) % 4; // left
+        dir_order[2] = (curr.dir + 1) % 4; // right
         dir_order[1] = curr.dir;           // straight
-        dir_order[0] = (curr.dir + 3) % 4; // right
         dir_order[3] = (curr.dir + 2) % 4; // back
 
         for (int dir : dir_order)
